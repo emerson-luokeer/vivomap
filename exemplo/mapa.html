@@ -6,114 +6,279 @@
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0;background:#f6f6f4;color:#1c1c1a;line-height:1.45}
 header{background:#17351f;color:#fff;padding:20px 16px}
 header h1{margin:0 0 4px;font-size:22px} header p{margin:2px 0;opacity:.85;font-size:14px}
-main{max-width:860px;margin:0 auto;padding:8px 12px 40px}
+main{max-width:1060px;margin:0 auto;padding:8px 12px 40px}
 h2{margin:26px 0 8px;font-size:18px;border-bottom:2px solid #17351f;padding-bottom:4px}
-.card{background:#fff;border:1px solid #ddd;border-radius:8px;padding:12px 14px;margin:10px 0}
+.card{background:#fff;border:1px solid #ddd;border-left:6px solid #bbb;border-radius:8px;padding:12px 14px;margin:10px 0}
 .card:target{border-color:#17351f;box-shadow:0 0 0 2px #17351f33}
 .card h3{margin:0 0 4px;font-size:16px}
 .badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:#e7e7e2;color:#444;vertical-align:middle}
 .badge.vigente{background:#dcefe0;color:#14532d} .badge.decidida-nao-construida{background:#fdeec9;color:#7a5200}
 .badge.substituida,.badge.removida{background:#f3d9d9;color:#7a1f1f}
+.badge.efeito-escrita{background:#f3d9d9;color:#7a1f1f;font-weight:700}
+.badge.efeito-leitura{background:#e7e7e2;color:#444}
+.badge.pendente{background:#b91c1c;color:#fff;font-weight:700}
+.evid{font-size:11px;color:#999}
+.badge.modulo{color:#fff;font-weight:600}
 .fonte{font-size:12px;color:#777;word-break:break-all} .vazio{color:#999}
 .rotulo{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#666;margin:8px 0 2px}
 ul{margin:2px 0 6px;padding-left:20px} a{color:#14532d}
 .totais{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .totais span{background:#ffffff22;border:1px solid #ffffff44;border-radius:8px;padding:4px 10px;font-size:13px}
+.legenda{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.ponto{width:12px;height:12px;border-radius:3px;display:inline-block}
+.busca{margin:14px 0 2px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.busca input{flex:1;min-width:220px;font-size:16px;padding:9px 12px;border:1px solid #bbb;border-radius:8px}
+.busca .contagem{font-size:13px;color:#eee}
+.cadeia{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;margin-top:6px;align-items:start}
+.bloco{border:1px solid #e2e2dc;border-radius:8px;padding:10px 12px;background:#fbfbfa}
+.bloco .rotulo{margin-top:0}
+.seta{align-self:center;text-align:center;color:#999;font-size:18px}
+@media (max-width:760px){.cadeia{grid-template-columns:1fr}.seta{transform:rotate(90deg)}}
 </style></head><body>
 <header><h1>Vivomap — Padaria Sol Nascente (exemplo fictício)</h1>
-<p>Mapa vivo: decisões × superfícies × funções. Gerado em 2026-12-28.</p>
-<div class="totais"><span>3 decisões</span><span>8 superfícies/ações</span><span>6 funções</span><span>22 ligações</span></div>
+<p>Mapa vivo: decisões &times; superfícies &times; funções. Gerada em 2026-12-29.</p>
+<div class="totais"><span>19 nós</span><span>4 decisões</span><span>2 superfícies</span><span>6 ações</span><span>6 funções</span><span>1 documento</span><span>26 ligações (aparece-em: 5 · chama: 6 · executa: 5 · parte-de: 6 · registrada-em: 4)</span></div>
+<div class="legenda">Módulos: <span><i class="ponto" style="background:#1d6fb8"></i>fechamento</span><span><i class="ponto" style="background:#c2570b"></i>vendas</span></div>
+<div class="busca"><input id="busca-input" type="search" placeholder="Buscar no mapa — uma regra, um botão, uma função…" aria-label="Buscar no mapa"><span class="contagem" id="busca-contagem"></span></div>
 </header><main>
-<h2>Camada 1 · Decisões</h2>
-<div class="card" id="dec-troco-pelo-entregue"><h3>O troco é calculado pelo valor entregue <span class="badge vigente">vigente</span></h3>
+<section class="camadas">
+<h2>Camada 1 &middot; Decisões — a cadeia em três blocos</h2>
+<div class="card" id="dec-troco-pelo-entregue" style="border-left-color:#c2570b" data-busca="dec-troco-pelo-entregue o troco é calculado pelo valor entregue troco = valor entregue − total da venda, calculado no recebimento; o operador nunca digita o troco.  docs/decisoes.md#d1 vendas">
+<div class="cadeia">
+<div class="bloco">
+<p class="rotulo">Decisão</p>
+<h3>O troco é calculado pelo valor entregue <span class="badge vigente">vigente</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
 <p>Troco = valor entregue − total da venda, calculado no recebimento; o operador nunca digita o troco.</p>
-<p class="rotulo">Executada por</p><ul><li><a href="#fn-inserir-pagamento">inserir_pagamento()</a></li></ul>
-<p class="rotulo">Aparece em</p><ul><li><a href="#acao-receber-pagamento">Receber pagamento</a></li></ul>
-<p class="fonte">Fonte: exemplo/docs/decisoes.md#d1</p></div>
-<div class="card" id="dec-sangria-motivo-lista"><h3>Sangria só com motivo da lista <span class="badge vigente">vigente</span></h3>
+<p class="rotulo">Registrada em</p>
+<ul><li><a href="#doc-decisoes">Documento de decisões</a> <span class="evid">docs/decisoes.md:5</span></li></ul>
+<p class="fonte">Fonte: docs/decisoes.md#d1</p>
+</div>
+<div class="seta">&harr;</div>
+<div class="bloco">
+<p class="rotulo">Tela / botão — aparece em</p>
+<ul><li><a href="#acao-receber-pagamento">Receber pagamento</a> <span class="evid">telas.js:11</span></li></ul>
+</div>
+<div class="seta">&harr;</div>
+<div class="bloco">
+<p class="rotulo">Função — executada por</p>
+<ul><li><a href="#fn-inserir-pagamento">inserir_pagamento()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:20</span></li></ul>
+</div>
+</div></div>
+<div class="card" id="dec-sangria-motivo-lista" style="border-left-color:#c2570b" data-busca="dec-sangria-motivo-lista sangria só com motivo da lista toda retirada exige motivo de uma lista fechada; motivo em texto livre não existe.  docs/decisoes.md#d2 vendas">
+<div class="cadeia">
+<div class="bloco">
+<p class="rotulo">Decisão</p>
+<h3>Sangria só com motivo da lista <span class="badge vigente">vigente</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
 <p>Toda retirada exige motivo de uma lista fechada; motivo em texto livre não existe.</p>
-<p class="rotulo">Executada por</p><ul><li><a href="#fn-registrar-sangria">registrar_sangria()</a></li></ul>
-<p class="rotulo">Aparece em</p><ul><li><a href="#acao-sangria">Sangria</a></li></ul>
-<p class="fonte">Fonte: exemplo/docs/decisoes.md#d2</p></div>
-<div class="card" id="dec-trava-apos-conferencia-cega"><h3>O dia só trava depois da conferência cega <span class="badge vigente">vigente</span></h3>
+<p class="rotulo">Registrada em</p>
+<ul><li><a href="#doc-decisoes">Documento de decisões</a> <span class="evid">docs/decisoes.md:9</span></li></ul>
+<p class="fonte">Fonte: docs/decisoes.md#d2</p>
+</div>
+<div class="seta">&harr;</div>
+<div class="bloco">
+<p class="rotulo">Tela / botão — aparece em</p>
+<ul><li><a href="#acao-sangria">Sangria</a> <span class="evid">telas.js:12</span></li></ul>
+</div>
+<div class="seta">&harr;</div>
+<div class="bloco">
+<p class="rotulo">Função — executada por</p>
+<ul><li><a href="#fn-registrar-sangria">registrar_sangria()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:29</span></li></ul>
+</div>
+</div></div>
+<div class="card" id="dec-trava-apos-conferencia-cega" style="border-left-color:#1d6fb8" data-busca="dec-trava-apos-conferencia-cega o dia só trava depois da conferência cega contagem cega antes de revelar o esperado; só depois de conferir o dia trava, e dia travado não aceita lançamento.  docs/decisoes.md#d3 fechamento">
+<div class="cadeia">
+<div class="bloco">
+<p class="rotulo">Decisão</p>
+<h3>O dia só trava depois da conferência cega <span class="badge vigente">vigente</span> <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
 <p>Contagem cega antes de revelar o esperado; só depois de conferir o dia trava, e dia travado não aceita lançamento.</p>
-<p class="rotulo">Executada por</p><ul><li><a href="#fn-registrar-contagem-cega">registrar_contagem_cega()</a></li><li><a href="#fn-revelar-contagem">revelar_contagem()</a></li><li><a href="#fn-travar-dia">travar_dia()</a></li></ul>
-<p class="rotulo">Aparece em</p><ul><li><a href="#acao-contar-cego">Contar cego</a></li><li><a href="#acao-revelar-conferir">Revelar e conferir</a></li><li><a href="#acao-travar-dia">Travar o dia</a></li></ul>
-<p class="fonte">Fonte: exemplo/docs/decisoes.md#d3</p></div>
-<h2>Camada 2 · Superfícies e ações</h2>
-<div class="card" id="sup-vendas"><h3>Tela de Vendas</h3>
-<p class="rotulo">Contém</p><ul><li><a href="#acao-registrar-venda">Registrar venda</a></li><li><a href="#acao-receber-pagamento">Receber pagamento</a></li><li><a href="#acao-sangria">Sangria</a></li></ul>
-<p class="rotulo">Chama</p><span class="vazio">—</span>
-<p class="rotulo">Decisões que aparecem aqui</p><span class="vazio">—</span>
+<p class="rotulo">Registrada em</p>
+<ul><li><a href="#doc-decisoes">Documento de decisões</a> <span class="evid">docs/decisoes.md:13</span></li></ul>
+<p class="fonte">Fonte: docs/decisoes.md#d3</p>
+</div>
+<div class="seta">&harr;</div>
+<div class="bloco">
+<p class="rotulo">Tela / botão — aparece em</p>
+<ul><li><a href="#acao-contar-cego">Contar cego</a> <span class="evid">telas.js:20</span></li><li><a href="#acao-revelar-conferir">Revelar e conferir</a> <span class="evid">telas.js:21</span></li><li><a href="#acao-travar-dia">Travar o dia</a> <span class="evid">telas.js:22</span></li></ul>
+</div>
+<div class="seta">&harr;</div>
+<div class="bloco">
+<p class="rotulo">Função — executada por</p>
+<ul><li><a href="#fn-registrar-contagem-cega">registrar_contagem_cega()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:39</span></li><li><a href="#fn-revelar-contagem">revelar_contagem()</a> <span class="badge efeito-leitura">só leitura</span> <span class="evid">funcoes.sql:52</span></li><li><a href="#fn-travar-dia">travar_dia()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:61</span></li></ul>
+</div>
+</div></div>
+<div class="card" id="dec-vale-pao-fidelidade" style="border-left-color:#c2570b" data-busca="dec-vale-pao-fidelidade vale-pão de fidelidade: o 11º pão é cortesia a cada 10 pães comprados, o 11º é cortesia para o cliente fiel.  docs/decisoes.md#d4 vendas">
+<div class="cadeia">
+<div class="bloco">
+<p class="rotulo">Decisão</p>
+<h3>Vale-pão de fidelidade: o 11º pão é cortesia <span class="badge decidida-nao-construida">decidida — não construída</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
+<p>A cada 10 pães comprados, o 11º é cortesia para o cliente fiel.</p>
+<p class="rotulo">Registrada em</p>
+<ul><li><a href="#doc-decisoes">Documento de decisões</a> <span class="evid">docs/decisoes.md:17</span></li></ul>
+<p class="fonte">Fonte: docs/decisoes.md#d4</p>
+</div>
+<div class="seta">&harr;</div>
+<div class="bloco">
+<p class="rotulo">Tela / botão — aparece em</p>
+<p class="vazio">— nenhuma —</p>
+</div>
+<div class="seta">&harr;</div>
+<div class="bloco">
+<p class="rotulo">Função — executada por</p>
+<p class="vazio">— nenhuma —</p>
+</div>
+</div></div>
+</section>
+<section class="camadas">
+<h2>Camada 2 &middot; Superfícies e ações</h2>
+<div class="card" id="sup-vendas" style="border-left-color:#c2570b" data-busca="sup-vendas tela de vendas   telas.js (vendashtml) vendas">
+<h3>Tela de Vendas <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
+<p class="rotulo">Ações</p><ul>
+<li><a href="#acao-registrar-venda">Registrar venda</a> <span class="evid">telas.js:10</span> — chama <a href="#fn-registrar-venda">registrar_venda()</a></li>
+<li><a href="#acao-receber-pagamento">Receber pagamento</a> <span class="evid">telas.js:11</span> — chama <a href="#fn-inserir-pagamento">inserir_pagamento()</a></li>
+<li><a href="#acao-sangria">Sangria</a> <span class="evid">telas.js:12</span> — chama <a href="#fn-registrar-sangria">registrar_sangria()</a></li>
+</ul>
 <p class="fonte">Fonte: telas.js (vendasHTML)</p></div>
-<div class="card" id="acao-registrar-venda"><h3>Registrar venda</h3>
-<p class="rotulo">Parte de</p><ul><li><a href="#sup-vendas">Tela de Vendas</a></li></ul>
-<p class="rotulo">Chama</p><ul><li><a href="#fn-registrar-venda">registrar_venda()</a></li></ul>
-<p class="rotulo">Decisões que aparecem aqui</p><span class="vazio">—</span>
+<div class="card" id="sup-fechamento" style="border-left-color:#1d6fb8" data-busca="sup-fechamento tela de fechamento   telas.js (fechamentohtml) fechamento">
+<h3>Tela de Fechamento <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
+<p class="rotulo">Ações</p><ul>
+<li><a href="#acao-contar-cego">Contar cego</a> <span class="evid">telas.js:20</span> — chama <a href="#fn-registrar-contagem-cega">registrar_contagem_cega()</a></li>
+<li><a href="#acao-revelar-conferir">Revelar e conferir</a> <span class="evid">telas.js:21</span> — chama <a href="#fn-revelar-contagem">revelar_contagem()</a></li>
+<li><a href="#acao-travar-dia">Travar o dia</a> <span class="evid">telas.js:22</span> — chama <a href="#fn-travar-dia">travar_dia()</a></li>
+</ul>
+<p class="fonte">Fonte: telas.js (fechamentoHTML)</p></div>
+<div class="card" id="acao-registrar-venda" style="border-left-color:#c2570b" data-busca="acao-registrar-venda registrar venda   telas.js (vendashtml) vendas">
+<h3>Registrar venda <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
+<p>Parte de <a href="#sup-vendas">Tela de Vendas</a> <span class="evid">telas.js:10</span></p>
+<p class="rotulo">Chama</p>
+<ul><li><a href="#fn-registrar-venda">registrar_venda()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:28</span></li></ul>
+<p class="rotulo">Decisões que aparecem aqui</p>
+<p class="vazio">— nenhuma —</p>
 <p class="fonte">Fonte: telas.js (vendasHTML)</p></div>
-<div class="card" id="acao-receber-pagamento"><h3>Receber pagamento</h3>
-<p class="rotulo">Parte de</p><ul><li><a href="#sup-vendas">Tela de Vendas</a></li></ul>
-<p class="rotulo">Chama</p><ul><li><a href="#fn-inserir-pagamento">inserir_pagamento()</a></li></ul>
-<p class="rotulo">Decisões que aparecem aqui</p><ul><li><a href="#dec-troco-pelo-entregue">O troco é calculado pelo valor entregue</a></li></ul>
+<div class="card" id="acao-receber-pagamento" style="border-left-color:#c2570b" data-busca="acao-receber-pagamento receber pagamento   telas.js (vendashtml) vendas">
+<h3>Receber pagamento <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
+<p>Parte de <a href="#sup-vendas">Tela de Vendas</a> <span class="evid">telas.js:11</span></p>
+<p class="rotulo">Chama</p>
+<ul><li><a href="#fn-inserir-pagamento">inserir_pagamento()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:29</span></li></ul>
+<p class="rotulo">Decisões que aparecem aqui</p>
+<ul><li><a href="#dec-troco-pelo-entregue">O troco é calculado pelo valor entregue</a> <span class="evid">telas.js:11</span></li></ul>
 <p class="fonte">Fonte: telas.js (vendasHTML)</p></div>
-<div class="card" id="acao-sangria"><h3>Sangria</h3>
-<p class="rotulo">Parte de</p><ul><li><a href="#sup-vendas">Tela de Vendas</a></li></ul>
-<p class="rotulo">Chama</p><ul><li><a href="#fn-registrar-sangria">registrar_sangria()</a></li></ul>
-<p class="rotulo">Decisões que aparecem aqui</p><ul><li><a href="#dec-sangria-motivo-lista">Sangria só com motivo da lista</a></li></ul>
+<div class="card" id="acao-sangria" style="border-left-color:#c2570b" data-busca="acao-sangria sangria   telas.js (vendashtml) vendas">
+<h3>Sangria <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
+<p>Parte de <a href="#sup-vendas">Tela de Vendas</a> <span class="evid">telas.js:12</span></p>
+<p class="rotulo">Chama</p>
+<ul><li><a href="#fn-registrar-sangria">registrar_sangria()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:30</span></li></ul>
+<p class="rotulo">Decisões que aparecem aqui</p>
+<ul><li><a href="#dec-sangria-motivo-lista">Sangria só com motivo da lista</a> <span class="evid">telas.js:12</span></li></ul>
 <p class="fonte">Fonte: telas.js (vendasHTML)</p></div>
-<div class="card" id="sup-fechamento"><h3>Tela de Fechamento</h3>
-<p class="rotulo">Contém</p><ul><li><a href="#acao-contar-cego">Contar cego</a></li><li><a href="#acao-revelar-conferir">Revelar e conferir</a></li><li><a href="#acao-travar-dia">Travar o dia</a></li></ul>
-<p class="rotulo">Chama</p><span class="vazio">—</span>
-<p class="rotulo">Decisões que aparecem aqui</p><span class="vazio">—</span>
+<div class="card" id="acao-contar-cego" style="border-left-color:#1d6fb8" data-busca="acao-contar-cego contar cego   telas.js (fechamentohtml) fechamento">
+<h3>Contar cego <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
+<p>Parte de <a href="#sup-fechamento">Tela de Fechamento</a> <span class="evid">telas.js:20</span></p>
+<p class="rotulo">Chama</p>
+<ul><li><a href="#fn-registrar-contagem-cega">registrar_contagem_cega()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:31</span></li></ul>
+<p class="rotulo">Decisões que aparecem aqui</p>
+<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">telas.js:20</span></li></ul>
 <p class="fonte">Fonte: telas.js (fechamentoHTML)</p></div>
-<div class="card" id="acao-contar-cego"><h3>Contar cego</h3>
-<p class="rotulo">Parte de</p><ul><li><a href="#sup-fechamento">Tela de Fechamento</a></li></ul>
-<p class="rotulo">Chama</p><ul><li><a href="#fn-registrar-contagem-cega">registrar_contagem_cega()</a></li></ul>
-<p class="rotulo">Decisões que aparecem aqui</p><ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a></li></ul>
+<div class="card" id="acao-revelar-conferir" style="border-left-color:#1d6fb8" data-busca="acao-revelar-conferir revelar e conferir   telas.js (fechamentohtml) fechamento">
+<h3>Revelar e conferir <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
+<p>Parte de <a href="#sup-fechamento">Tela de Fechamento</a> <span class="evid">telas.js:21</span></p>
+<p class="rotulo">Chama</p>
+<ul><li><a href="#fn-revelar-contagem">revelar_contagem()</a> <span class="badge efeito-leitura">só leitura</span> <span class="evid">telas.js:32</span></li></ul>
+<p class="rotulo">Decisões que aparecem aqui</p>
+<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">telas.js:21</span></li></ul>
 <p class="fonte">Fonte: telas.js (fechamentoHTML)</p></div>
-<div class="card" id="acao-revelar-conferir"><h3>Revelar e conferir</h3>
-<p class="rotulo">Parte de</p><ul><li><a href="#sup-fechamento">Tela de Fechamento</a></li></ul>
-<p class="rotulo">Chama</p><ul><li><a href="#fn-revelar-contagem">revelar_contagem()</a></li></ul>
-<p class="rotulo">Decisões que aparecem aqui</p><ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a></li></ul>
+<div class="card" id="acao-travar-dia" style="border-left-color:#1d6fb8" data-busca="acao-travar-dia travar o dia   telas.js (fechamentohtml) fechamento">
+<h3>Travar o dia <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
+<p>Parte de <a href="#sup-fechamento">Tela de Fechamento</a> <span class="evid">telas.js:22</span></p>
+<p class="rotulo">Chama</p>
+<ul><li><a href="#fn-travar-dia">travar_dia()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:33</span></li></ul>
+<p class="rotulo">Decisões que aparecem aqui</p>
+<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">telas.js:22</span></li></ul>
 <p class="fonte">Fonte: telas.js (fechamentoHTML)</p></div>
-<div class="card" id="acao-travar-dia"><h3>Travar o dia</h3>
-<p class="rotulo">Parte de</p><ul><li><a href="#sup-fechamento">Tela de Fechamento</a></li></ul>
-<p class="rotulo">Chama</p><ul><li><a href="#fn-travar-dia">travar_dia()</a></li></ul>
-<p class="rotulo">Decisões que aparecem aqui</p><ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a></li></ul>
-<p class="fonte">Fonte: telas.js (fechamentoHTML)</p></div>
-<h2>Camada 3 · Funções</h2>
-<div class="card" id="fn-registrar-venda"><h3>registrar_venda() <span class="badge">ato</span></h3>
+</section>
+<section class="camadas">
+<h2>Camada 3 &middot; Dados e funções</h2>
+<div class="card" id="fn-registrar-venda" style="border-left-color:#c2570b" data-busca="fn-registrar-venda registrar_venda()  grava a venda e os itens. funcoes.sql vendas">
+<h3>registrar_venda() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
 <p>Grava a venda e os itens.</p>
-<p class="rotulo">Executa as decisões</p><span class="vazio">—</span>
-<p class="rotulo">Chamada por</p><ul><li><a href="#acao-registrar-venda">Registrar venda</a></li></ul>
+<p class="rotulo">Executa as decisões</p>
+<p class="vazio">— nenhuma —</p>
+<p class="rotulo">Chamada por</p>
+<ul><li><a href="#acao-registrar-venda">Registrar venda</a> <span class="evid">telas.js:28</span></li></ul>
 <p class="fonte">Fonte: funcoes.sql</p></div>
-<div class="card" id="fn-inserir-pagamento"><h3>inserir_pagamento() <span class="badge">ato</span></h3>
+<div class="card" id="fn-inserir-pagamento" style="border-left-color:#c2570b" data-busca="fn-inserir-pagamento inserir_pagamento()  grava o pagamento e calcula o troco pelo valor entregue. funcoes.sql vendas">
+<h3>inserir_pagamento() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
 <p>Grava o pagamento e calcula o troco pelo valor entregue.</p>
-<p class="rotulo">Executa as decisões</p><ul><li><a href="#dec-troco-pelo-entregue">O troco é calculado pelo valor entregue</a></li></ul>
-<p class="rotulo">Chamada por</p><ul><li><a href="#acao-receber-pagamento">Receber pagamento</a></li></ul>
+<p class="rotulo">Executa as decisões</p>
+<ul><li><a href="#dec-troco-pelo-entregue">O troco é calculado pelo valor entregue</a> <span class="evid">funcoes.sql:20</span></li></ul>
+<p class="rotulo">Chamada por</p>
+<ul><li><a href="#acao-receber-pagamento">Receber pagamento</a> <span class="evid">telas.js:29</span></li></ul>
 <p class="fonte">Fonte: funcoes.sql</p></div>
-<div class="card" id="fn-registrar-sangria"><h3>registrar_sangria() <span class="badge">ato</span></h3>
+<div class="card" id="fn-registrar-sangria" style="border-left-color:#c2570b" data-busca="fn-registrar-sangria registrar_sangria()  grava a retirada exigindo motivo da lista. funcoes.sql vendas">
+<h3>registrar_sangria() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
 <p>Grava a retirada exigindo motivo da lista.</p>
-<p class="rotulo">Executa as decisões</p><ul><li><a href="#dec-sangria-motivo-lista">Sangria só com motivo da lista</a></li></ul>
-<p class="rotulo">Chamada por</p><ul><li><a href="#acao-sangria">Sangria</a></li></ul>
+<p class="rotulo">Executa as decisões</p>
+<ul><li><a href="#dec-sangria-motivo-lista">Sangria só com motivo da lista</a> <span class="evid">funcoes.sql:29</span></li></ul>
+<p class="rotulo">Chamada por</p>
+<ul><li><a href="#acao-sangria">Sangria</a> <span class="evid">telas.js:30</span></li></ul>
 <p class="fonte">Fonte: funcoes.sql</p></div>
-<div class="card" id="fn-registrar-contagem-cega"><h3>registrar_contagem_cega() <span class="badge">ato</span></h3>
+<div class="card" id="fn-registrar-contagem-cega" style="border-left-color:#1d6fb8" data-busca="fn-registrar-contagem-cega registrar_contagem_cega()  grava a contagem sem revelar o esperado. funcoes.sql fechamento">
+<h3>registrar_contagem_cega() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
 <p>Grava a contagem sem revelar o esperado.</p>
-<p class="rotulo">Executa as decisões</p><ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a></li></ul>
-<p class="rotulo">Chamada por</p><ul><li><a href="#acao-contar-cego">Contar cego</a></li></ul>
+<p class="rotulo">Executa as decisões</p>
+<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">funcoes.sql:39</span></li></ul>
+<p class="rotulo">Chamada por</p>
+<ul><li><a href="#acao-contar-cego">Contar cego</a> <span class="evid">telas.js:31</span></li></ul>
 <p class="fonte">Fonte: funcoes.sql</p></div>
-<div class="card" id="fn-revelar-contagem"><h3>revelar_contagem() <span class="badge">leitura</span></h3>
+<div class="card" id="fn-revelar-contagem" style="border-left-color:#1d6fb8" data-busca="fn-revelar-contagem revelar_contagem()  revela o esperado e a diferença da contagem. funcoes.sql fechamento">
+<h3>revelar_contagem() <span class="badge">leitura</span> <span class="badge efeito-leitura">só leitura</span> <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
 <p>Revela o esperado e a diferença da contagem.</p>
-<p class="rotulo">Executa as decisões</p><ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a></li></ul>
-<p class="rotulo">Chamada por</p><ul><li><a href="#acao-revelar-conferir">Revelar e conferir</a></li></ul>
+<p class="rotulo">Executa as decisões</p>
+<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">funcoes.sql:52</span></li></ul>
+<p class="rotulo">Chamada por</p>
+<ul><li><a href="#acao-revelar-conferir">Revelar e conferir</a> <span class="evid">telas.js:32</span></li></ul>
 <p class="fonte">Fonte: funcoes.sql</p></div>
-<div class="card" id="fn-travar-dia"><h3>travar_dia() <span class="badge">ato</span></h3>
+<div class="card" id="fn-travar-dia" style="border-left-color:#1d6fb8" data-busca="fn-travar-dia travar_dia()  trava o dia após a conferência; dia travado não aceita lançamento. funcoes.sql fechamento">
+<h3>travar_dia() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
 <p>Trava o dia após a conferência; dia travado não aceita lançamento.</p>
-<p class="rotulo">Executa as decisões</p><ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a></li></ul>
-<p class="rotulo">Chamada por</p><ul><li><a href="#acao-travar-dia">Travar o dia</a></li></ul>
+<p class="rotulo">Executa as decisões</p>
+<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">funcoes.sql:61</span></li></ul>
+<p class="rotulo">Chamada por</p>
+<ul><li><a href="#acao-travar-dia">Travar o dia</a> <span class="evid">telas.js:33</span></li></ul>
 <p class="fonte">Fonte: funcoes.sql</p></div>
+</section>
+<section class="camadas">
+<h2>Documentos — onde as decisões estão escritas</h2>
+<div class="card" id="doc-decisoes" data-busca="doc-decisoes documento de decisões   docs/decisoes.md ">
+<h3>Documento de decisões</h3>
+<p class="rotulo">Decisões registradas aqui</p>
+<ul><li><a href="#dec-troco-pelo-entregue">O troco é calculado pelo valor entregue</a> <span class="evid">docs/decisoes.md:5</span></li><li><a href="#dec-sangria-motivo-lista">Sangria só com motivo da lista</a> <span class="evid">docs/decisoes.md:9</span></li><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">docs/decisoes.md:13</span></li><li><a href="#dec-vale-pao-fidelidade">Vale-pão de fidelidade: o 11º pão é cortesia</a> <span class="evid">docs/decisoes.md:17</span></li></ul>
+<p class="fonte">Fonte: docs/decisoes.md</p></div>
+</section>
 </main>
 <script>
-if (location.hash) { var el = document.querySelector(location.hash); if (el) el.scrollIntoView(); }
+(function(){
+  var input=document.getElementById('busca-input');
+  var contagem=document.getElementById('busca-contagem');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var secoes=Array.prototype.slice.call(document.querySelectorAll('section.camadas'));
+  var total=cards.length;
+  function aplicar(){
+    var termo=(input.value||'').toLowerCase().trim();
+    var visiveis=0;
+    cards.forEach(function(c){
+      var ok=!termo||(c.getAttribute('data-busca')||'').indexOf(termo)>=0;
+      c.style.display=ok?'':'none';
+      if(ok)visiveis++;
+    });
+    secoes.forEach(function(s){
+      var algum=s.querySelector('.card:not([style*="none"])');
+      s.style.display=algum?'':'none';
+    });
+    contagem.textContent=termo?(visiveis+' de '+total+' cartões'):(total+' cartões');
+  }
+  input.addEventListener('input',aplicar);
+  aplicar();
+})();
 </script>
 </body></html>
