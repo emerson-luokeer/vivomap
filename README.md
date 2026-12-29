@@ -65,9 +65,13 @@ A pasta [`exemplo/`](exemplo/) traz um projeto fictício mínimo (o AgentLedger 
 
 MIT — ver [`LICENSE`](LICENSE). Use, copie, adapte; só mantenha o aviso de licença.
 
+Criado por **Emerson Luokeer**.
+
 ---
 
 ## In English (short)
 
 **Vivomap** is an agent skill that builds and *keeps alive* a three-layer map of a project — **decisions/documents × surfaces (screens & actions) × data/functions** — where every decision links to the functions that enforce it and to the screen where it shows up, and every function links back to the decision that justifies it. The map lives in a single JSON file (typed nodes and edges, each edge carrying pointable evidence — file:line — or a visible PENDENTE_PROVA mark) and renders to one self-contained HTML page (no CDN, no external dependencies) with instant search, three-block chains and one colour per module. A closing ritual — re-read only the closing lot's files (Delta-Only), apply the diff, audit the orphans, republish — keeps it alive; an unjustified orphan locks the closing (APROVADO / TRAVADO). Only source-verified links enter the map; decided-but-not-built decisions are marked, never disguised. MIT licensed.
+
+Created by **Emerson Luokeer**.
 
