@@ -2,6 +2,8 @@
 
 **O mapa vivo do seu projeto: decisões × superfícies × funções, ligadas.**
 
+Criado por **Emerson Luokeer**.
+
 ## Em linguagem simples
 
 Na prática, o Vivomap serve para a IA parar de trabalhar no escuro e parar de quebrar coisas sem avisar. Ele se divide em duas partes bem simples:
@@ -64,8 +66,6 @@ A pasta [`exemplo/`](exemplo/) traz um projeto fictício mínimo (o AgentLedger 
 ## Licença
 
 MIT — ver [`LICENSE`](LICENSE). Use, copie, adapte; só mantenha o aviso de licença.
-
-Criado por **Emerson Luokeer**.
 
 ---
 
