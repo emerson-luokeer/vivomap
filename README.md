@@ -2,13 +2,29 @@
 
 **O mapa vivo do seu projeto: decisões × superfícies × funções, ligadas.**
 
-Toda regra de um sistema mora em três lugares ao mesmo tempo: no **documento** onde ela foi decidida, na **tela** onde o usuário esbarra nela e na **função** que a executa. Quando um desses três muda e os outros dois não ficam sabendo, o projeto começa a mentir — e quem paga a conta é quem vai mexer nele depois.
+## Em linguagem simples
 
-O Vivomap é um método (uma *skill* para agentes de IA) que constrói e **mantém** esse mapa:
+Na prática, o Vivomap serve para a IA parar de trabalhar no escuro e parar de quebrar coisas sem avisar. Ele se divide em duas partes bem simples:
 
-- **Camada 1 · Decisões/Documentos** — o que foi decidido, por quem, quando, e onde está escrito.
-- **Camada 2 · Superfícies** — as telas, vistas e ações onde cada decisão aparece.
-- **Camada 3 · Dados/Funções** — as funções, serviços e endpoints que executam cada decisão.
+### 1. O Índice do projeto
+
+Em vez de a IA ter que ler um documento gigante toda vez (o que gasta crédito e faz ela se perder), ela anota o resumo do seu sistema em listas curtas, com **uma linha por item**:
+
+- **Decisões:** o que você decidiu (ex.: "cancelar sem senha do gestor").
+- **Superfícies:** onde isso aparece na tela (ex.: "Botão Cancelar no Caixa").
+- **Funções:** o que o código executa por trás (ex.: a função que grava o cancelamento no banco).
+- **Ligações:** qual linha se conecta com qual — e em qual arquivo exatamente aquilo está escrito.
+
+E a régua que sustenta tudo: **o índice é tirado da fonte, nunca da memória da IA**. Cada linha aponta para um arquivo que foi aberto e conferido — índice de memória é chute com formato bonito.
+
+### 2. A Trava de Segurança
+
+O resto são regras que obrigam a IA a fazer duas checagens rápidas:
+
+- **Antes de mexer no código:** ela responde em 3 linhas qual regra autoriza a mudança, qual tela muda e qual função vai ser alterada. Se alguma resposta for "não sei", ela busca no mapa e nas decisões — e para antes de codar se continuar sem resposta.
+- **No final do lote:** ela confere se não deixou nada solto — uma regra decidida que não virou botão, um botão na tela que não faz nada, uma função que nenhuma decisão justifica — e devolve um resumo curto dizendo **APROVADO** ou **TRAVADO**, com o motivo.
+
+É isso. O restante do método — os censos que levantam o índice, o formato dos dados, a página gerada e o ritual de fechamento — é a forma completa dessas duas partes — e está na [`SKILL.md`](SKILL.md) deste repositório, resumido nas seções abaixo.
 
 O coração não é nenhuma camada: são as **ligações**. Cada decisão aponta para as funções que a executam e para o ponto da tela onde ela aparece; cada função aponta de volta para a decisão que a justifica. Com isso, duas perguntas que hoje custam horas passam a custar uma passada:
 
@@ -52,3 +68,4 @@ MIT — ver [`LICENSE`](LICENSE). Use, copie, adapte; só mantenha o aviso de li
 ## In English (short)
 
 **Vivomap** is an agent skill that builds and *keeps alive* a three-layer map of a project — **decisions/documents × surfaces (screens & actions) × data/functions** — where every decision links to the functions that enforce it and to the screen where it shows up, and every function links back to the decision that justifies it. The map lives in a single JSON file (typed nodes and edges, each edge carrying its verified source) and renders to one self-contained HTML page (no CDN, no external dependencies). A closing ritual — regenerate the three censuses, apply the diff, republish — keeps it alive. Only source-verified links enter the map; decided-but-not-built decisions are marked, never disguised. MIT licensed.
+
