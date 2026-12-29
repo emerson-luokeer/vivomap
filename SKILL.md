@@ -16,9 +16,9 @@ Na prática, ele serve para a IA parar de trabalhar no escuro e parar de quebrar
 
 **1. O Índice do projeto.** Em vez de a IA ter que ler um documento gigante toda vez (o que gasta contexto e faz ela se perder), ela mantém o resumo do sistema em listas curtas, **uma linha por item**:
 
-- **Decisões** — o que foi decidido (ex.: "cancelar sem senha do gestor");
-- **Superfícies** — onde isso aparece na tela (ex.: "botão Cancelar, no Caixa");
-- **Funções** — o que o código executa por trás (ex.: a função que grava o cancelamento no banco);
+- **Decisões** — o que foi decidido (ex.: "uma execução só começa com uma chave de API ativa");
+- **Superfícies** — onde isso aparece na tela (ex.: "botão Iniciar execução, na Tela de Execuções");
+- **Funções** — o que o código executa por trás (ex.: a função que recusa o início quando a chave está revogada);
 - **Ligações** — qual linha se conecta com qual, **e em qual arquivo exatamente aquilo está escrito** (a `evidencia` de cada ligação: arquivo:linha, rota ou commit).
 
 E a régua que sustenta tudo: **o índice é tirado da fonte, nunca da memória do agente** — cada linha aponta para um arquivo que foi aberto e conferido. Índice tirado de memória é chute com formato bonito.
@@ -38,7 +38,7 @@ O restante desta skill é a forma completa dessas duas partes: os censos que lev
 - Ao **receber uma pergunta de impacto** ("se eu mudar X, o que quebra?") — a resposta sai do mapa, não da memória.
 - Ao **entregar o bastão** (outra pessoa, outra IA, você daqui a seis meses): o mapa é a explicação que não depende de quem construiu.
 
-Não use para: substituir a leitura da fonte (o mapa aponta, a fonte decide), nem como documentação de uso do produto (isso é ajuda/manual, outra coisa).
+Não use para substituir a leitura da fonte — o mapa aponta, a fonte decide — nem como documentação de uso do produto (ajuda/manual é outro artefato).
 
 ### Pré-voo — o Socratic Check (antes de construir regra nova)
 
@@ -78,7 +78,7 @@ O mapa nasce de três levantamentos. Cada censo é uma lista simples, levantada 
 
 Leia os documentos do projeto (documento-mestre, atas, documentos de decisão e de lote) e extraia cada decisão como um nó:
 
-- `id` curto e estável (ex.: `dec-troco-pelo-recebido`);
+- `id` curto e estável (ex.: `dec-execucao-so-com-chave-ativa`);
 - título na língua do projeto;
 - resumo de **uma linha** (uma frase curta — o detalhe fica no documento, ver a disciplina de uma linha na seção 4);
 - **estado**: `vigente` (construída e valendo), `decidida-nao-construida` (decidida, aguardando construção) ou `substituida` (valeu, foi trocada — fica no mapa como histórico, marcada);
@@ -127,15 +127,15 @@ Um único arquivo estruturado (JSON) é a fonte do mapa. A página é gerada del
       "resumo": "…", "estado": "vigente",
       "fonte": "docs/decisoes.md#secao" },
     { "id": "sup-vista-x", "camada": "superficie", "titulo": "…",
-      "fonte": "src/telas.js (sbVistaXHTML)" },
+      "fonte": "telas.js (chavesHTML)" },
     { "id": "fn-exemplo", "camada": "funcao", "titulo": "exemplo()",
-      "papel": "…", "tipo": "ato", "fonte": "banco/funcoes.sql" }
+      "papel": "…", "tipo": "ato", "fonte": "funcoes.sql" }
   ],
   "ligacoes": [
     { "de": "dec-exemplo", "para": "fn-exemplo", "tipo": "executa",
-      "fonte": "docs/decisoes.md#secao", "evidencia": "banco/funcoes.sql:142" },
+      "fonte": "docs/decisoes.md#secao", "evidencia": "funcoes.sql:142" },
     { "de": "dec-exemplo", "para": "sup-vista-x", "tipo": "aparece-em",
-      "fonte": "src/telas.js (sbVistaXHTML)", "pendente_prova": true }
+      "fonte": "telas.js (chavesHTML)", "pendente_prova": true }
   ]
 }
 ```
@@ -151,7 +151,7 @@ Réguas do formato:
 
 **Campos opcionais (o formato cresce sem quebrar):**
 
-- `modulo` (qualquer nó): a área/módulo do projeto a que o nó pertence (ex.: `caixa`, `vendas`). É o que a página usa para a cor por módulo. Nó sem `modulo` é nó ainda não classificado — válido.
+- `modulo` (qualquer nó): a área/módulo do projeto a que o nó pertence (ex.: `chaves`, `execucoes`). É o que a página usa para a cor por módulo. Nó sem `modulo` é nó ainda não classificado — válido.
 - `efeito` (nó `funcao`): `leitura` ou `escrita` — o eixo do raio de explosão da seção 3.3.
 - `"orfaos_justificados"` (topo do arquivo): lista de `{ "no": "<id>", "justificativa": "…" }` — o registro dos órfãos que têm porquê declarado (ver a próxima seção). A classe do órfão **não** se grava: ela é calculada das ligações a cada geração; o que se grava é só a justificativa.
 

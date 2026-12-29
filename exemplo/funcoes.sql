@@ -1,66 +1,51 @@
--- funcoes.sql — Funções da Padaria Sol Nascente (projeto FICTÍCIO de exemplo).
+-- funcoes.sql — Funções do AgentLedger (projeto FICTÍCIO de exemplo).
 -- Arquivo inventado, só para demonstrar o formato do Vivomap: é a fonte
 -- que o censo de funções lê e para onde as evidências do mapa apontam.
 -- O papel de cada função está no comentário acima da definição dela.
 
--- registrar_venda() — grava a venda e os itens.
-create function registrar_venda(p_itens jsonb) returns void as $$
+-- criar_chave() — cria uma chave de API para o workspace.
+create function criar_chave(p_workspace int) returns void as $$
 begin
-  insert into vendas (itens) values (p_itens);
+  insert into chaves_api (workspace) values (p_workspace);
 end;
 $$ language plpgsql;
 
--- inserir_pagamento() — grava o pagamento e calcula o troco pelo valor entregue.
-create function inserir_pagamento(p_venda int, p_valor_entregue numeric) returns numeric as $$
-declare
-  v_total numeric;
-  v_troco numeric;
+-- revogar_chave() — revoga a chave e dispara o webhook key.revoked.
+create function revogar_chave(p_chave int) returns void as $$
 begin
-  select total into v_total from vendas where id = p_venda;
-  v_troco := p_valor_entregue - v_total;
-  insert into pagamentos (venda, valor_entregue, troco) values (p_venda, p_valor_entregue, v_troco);
-  return v_troco;
+  update chaves_api set revogada_em = now() where id = p_chave;
+  insert into entregas_webhook (evento, chave) values ('key.revoked', p_chave);
 end;
 $$ language plpgsql;
 
--- registrar_sangria() — grava a retirada exigindo motivo da lista.
-create function registrar_sangria(p_motivo text, p_valor numeric) returns void as $$
+-- iniciar_execucao() — inicia a execução; recusa se a chave estiver revogada.
+create function iniciar_execucao(p_chave int) returns void as $$
 begin
-  if p_motivo not in ('fornecedor', 'recolhimento', 'despesa') then
-    raise exception 'motivo fora da lista fechada';
+  if exists (select 1 from chaves_api where id = p_chave and revogada_em is not null) then
+    raise exception 'execução recusada: chave revogada';
   end if;
-  insert into sangrias (motivo, valor) values (p_motivo, p_valor);
+  insert into execucoes (chave) values (p_chave);
 end;
 $$ language plpgsql;
 
--- registrar_contagem_cega() — grava a contagem sem revelar o esperado.
-create function registrar_contagem_cega(p_dia date, p_valor_contado numeric) returns void as $$
+-- registrar_uso() — registra os tokens da execução e debita do orçamento da chave.
+create function registrar_uso(p_execucao int) returns void as $$
 begin
-  insert into contagens (dia, valor_contado) values (p_dia, p_valor_contado);
+  update chaves_api c set orcamento_usado = orcamento_usado + e.tokens
+    from execucoes e where e.id = p_execucao and c.id = e.chave;
 end;
 $$ language plpgsql;
 
--- revelar_contagem() — revela o esperado e a diferença da contagem.
-create function revelar_contagem(p_dia date) returns numeric as $$
-declare
-  v_esperado numeric;
-  v_contado numeric;
-  v_diferenca numeric;
+-- finalizar_execucao() — finaliza a execução e fecha o custo em créditos.
+create function finalizar_execucao(p_execucao int) returns void as $$
 begin
-  select esperado into v_esperado from dias where dia = p_dia;
-  select valor_contado into v_contado from contagens where dia = p_dia;
-  v_diferenca := v_contado - v_esperado;
-  update dias set conferido = true where dia = p_dia;
-  return v_diferenca;
+  update execucoes set finalizada_em = now(), creditos = custo_tokens(tokens) where id = p_execucao;
 end;
 $$ language plpgsql;
 
--- travar_dia() — trava o dia após a conferência; dia travado não aceita lançamento.
-create function travar_dia(p_dia date) returns void as $$
+-- reenviar_webhook() — reenvia um webhook que falhou na entrega.
+create function reenviar_webhook(p_entrega int) returns void as $$
 begin
-  update dias set travado = true where dia = p_dia and conferido = true;
-  if not found then
-    raise exception 'o dia só trava depois da conferência cega';
-  end if;
+  update entregas_webhook set tentativas = tentativas + 1 where id = p_entrega;
 end;
 $$ language plpgsql;

@@ -1,19 +1,19 @@
-# Decisões — Padaria Sol Nascente (projeto FICTÍCIO de exemplo)
+# Decisões — AgentLedger (projeto FICTÍCIO de exemplo)
 
 > Projeto inventado, só para demonstrar o formato do Vivomap. Nenhum dado real.
 
-## D1 — O troco é calculado pelo valor entregue
+## D1 — Uma execução só começa com uma chave de API ativa
 
-O troco de uma venda é sempre `valor entregue − total da venda`, calculado na hora do recebimento. O operador nunca digita o troco.
+Nenhuma execução começa com uma chave inexistente ou revogada. A chave é emitida na Tela de Chaves; a revogação fica registrada com data e hora, e iniciar a execução com a chave revogada é recusado.
 
-## D2 — Sangria só com motivo da lista
+## D2 — Cada execução debita seus tokens do orçamento da própria chave
 
-Toda retirada de dinheiro do caixa (sangria) exige um motivo escolhido de uma lista fechada (pagamento a fornecedor, recolhimento do dono, despesa urgente). Motivo digitado livre não existe.
+Ao finalizar, os tokens da execução viram créditos debitados do orçamento mensal da chave que a rodou — nunca de um saldo genérico do workspace. A tela de execuções mostra o débito por chave.
 
-## D3 — O dia só trava depois da conferência cega
+## D3 — Revogar uma chave dispara o webhook key.revoked
 
-No fechamento, o operador conta o dinheiro sem ver o esperado (contagem cega). Só depois de revelar e conferir é que o dia pode ser travado; dia travado não aceita lançamento novo.
+A revogação vale na hora para execuções novas. O endpoint do workspace recebe o evento `key.revoked`, para a equipe trocar a chave nos próprios sistemas; se a entrega do webhook falhar, o reenvio é manual, pela Tela de Chaves.
 
-## D4 — Vale-pão de fidelidade: o 11º pão é cortesia
+## D4 — A equipe é alertada quando uma chave cruza 80% do orçamento mensal
 
-Decidida e ainda NÃO construída: quando existir o cadastro de clientes fiéis, a cada 10 pães comprados o 11º sai como cortesia. Hoje nenhuma tela mostra esta regra e nenhuma função a executa — ela está no mapa marcada como decidida-não-construída, e a ausência das ligações é o achado (ver `fechamento.md`).
+Decidida em 2026-11-20 e ainda NÃO construída: quando existir o alerta, ao cruzar 80% do orçamento mensal de uma chave o workspace recebe aviso (webhook e faixa no console) antes de o orçamento acabar. Hoje nenhuma tela mostra esse alerta e nenhuma função o dispara — ela está no mapa marcada como decidida-não-construída, e a ausência das ligações é o achado (ver `fechamento.md`).

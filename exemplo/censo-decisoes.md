@@ -1,10 +1,10 @@
-# Censo de decisões — Padaria Sol Nascente (fictício)
+# Censo de decisões — AgentLedger (fictício)
 
 Fonte: `docs/decisoes.md` (inventado para o exemplo). Resumo de uma linha por decisão — o detalhe mora no documento.
 
-| Decisão | Estado | Módulo | Resumo |
-|---|---|---|---|
-| D1 — O troco é calculado pelo valor entregue | vigente | vendas | Troco = valor entregue − total da venda, calculado no recebimento; o operador nunca digita o troco |
-| D2 — Sangria só com motivo da lista | vigente | vendas | Toda retirada exige motivo de uma lista fechada; motivo em texto livre não existe |
-| D3 — O dia só trava depois da conferência cega | vigente | fechamento | Contagem cega antes de revelar o esperado; só depois de conferir o dia trava, e dia travado não aceita lançamento |
-| D4 — Vale-pão de fidelidade: o 11º pão é cortesia | decidida-não-construída | vendas | A cada 10 pães comprados, o 11º é cortesia para o cliente fiel |
+| id | Decisão | Estado | Módulo | Resumo |
+|---|---|---|---|---|
+| `dec-execucao-so-com-chave-ativa` | D1 — Uma execução só começa com uma chave de API ativa | vigente | chaves | Execução só começa com chave existente e não revogada; iniciar com chave revogada é recusado |
+| `dec-uso-debita-orcamento-da-chave` | D2 — Cada execução debita seus tokens do orçamento da própria chave | vigente | execucoes | Os tokens da execução são debitados do orçamento mensal da própria chave ao finalizar |
+| `dec-revogacao-dispara-webhook` | D3 — Revogar uma chave dispara o webhook key.revoked | vigente | chaves | Revogar vale na hora para execuções novas e dispara o webhook key.revoked para o endpoint do workspace |
+| `dec-alerta-80-orcamento` | D4 — A equipe é alertada quando uma chave cruza 80% do orçamento mensal | decidida-nao-construida | cobranca | Ao cruzar 80% do orçamento mensal de uma chave, o workspace recebe um alerta |

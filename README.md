@@ -10,9 +10,9 @@ Na prática, o Vivomap serve para a IA parar de trabalhar no escuro e parar de q
 
 Em vez de a IA ter que ler um documento gigante toda vez (o que gasta crédito e faz ela se perder), ela anota o resumo do seu sistema em listas curtas, com **uma linha por item**:
 
-- **Decisões:** o que você decidiu (ex.: "cancelar sem senha do gestor").
-- **Superfícies:** onde isso aparece na tela (ex.: "Botão Cancelar no Caixa").
-- **Funções:** o que o código executa por trás (ex.: a função que grava o cancelamento no banco).
+- **Decisões:** o que você decidiu (ex.: "uma execução só começa com uma chave de API ativa").
+- **Superfícies:** onde isso aparece na tela (ex.: "Botão Iniciar execução na Tela de Execuções").
+- **Funções:** o que o código executa por trás (ex.: a função que recusa o início quando a chave está revogada).
 - **Ligações:** qual linha se conecta com qual — e em qual arquivo exatamente aquilo está escrito.
 
 E a régua que sustenta tudo: **o índice é tirado da fonte, nunca da memória da IA**. Cada linha aponta para um arquivo que foi aberto e conferido — índice de memória é chute com formato bonito.
@@ -59,7 +59,7 @@ O Vivomap é uma skill no formato `SKILL.md`. Copie o arquivo [`SKILL.md`](SKILL
 
 ## Exemplo
 
-A pasta [`exemplo/`](exemplo/) traz um projeto fictício mínimo (uma padaria inventada) com as fontes fictícias (`telas.js`, `funcoes.sql`), os documentos de decisão, os três censos e o mapa gerado — dados (`mapa.json`), página (`mapa.html`) e o relatório de fechamento (`fechamento.md`) — para você ver o formato e o ritual sem tocar em projeto real.
+A pasta [`exemplo/`](exemplo/) traz um projeto fictício mínimo (o AgentLedger — um console inventado de controle de uso para equipes que rodam agentes de IA: chaves de API, orçamentos, webhooks) com as fontes fictícias (`telas.js`, `funcoes.sql`), os documentos de decisão, os três censos e o mapa gerado — dados (`mapa.json`), página (`mapa.html`) e o relatório de fechamento (`fechamento.md`) — para você ver o formato e o ritual sem tocar em projeto real.
 
 ## Licença
 

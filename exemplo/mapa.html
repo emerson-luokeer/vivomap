@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vivomap — Padaria Sol Nascente (exemplo fictício)</title>
+<title>Vivomap — AgentLedger (exemplo fictício)</title>
 <style>
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;margin:0;background:#f6f6f4;color:#1c1c1a;line-height:1.45}
 header{background:#17351f;color:#fff;padding:20px 16px}
@@ -36,20 +36,20 @@ ul{margin:2px 0 6px;padding-left:20px} a{color:#14532d}
 .seta{align-self:center;text-align:center;color:#999;font-size:18px}
 @media (max-width:760px){.cadeia{grid-template-columns:1fr}.seta{transform:rotate(90deg)}}
 </style></head><body>
-<header><h1>Vivomap — Padaria Sol Nascente (exemplo fictício)</h1>
+<header><h1>Vivomap — AgentLedger (exemplo fictício)</h1>
 <p>Mapa vivo: decisões &times; superfícies &times; funções. Gerada em 2026-12-29.</p>
 <div class="totais"><span>19 nós</span><span>4 decisões</span><span>2 superfícies</span><span>6 ações</span><span>6 funções</span><span>1 documento</span><span>26 ligações (aparece-em: 5 · chama: 6 · executa: 5 · parte-de: 6 · registrada-em: 4)</span></div>
-<div class="legenda">Módulos: <span><i class="ponto" style="background:#1d6fb8"></i>fechamento</span><span><i class="ponto" style="background:#c2570b"></i>vendas</span></div>
+<div class="legenda">Módulos: <span><i class="ponto" style="background:#1d6fb8"></i>chaves</span><span><i class="ponto" style="background:#c2570b"></i>cobranca</span><span><i class="ponto" style="background:#1e7d46"></i>execucoes</span></div>
 <div class="busca"><input id="busca-input" type="search" placeholder="Buscar no mapa — uma regra, um botão, uma função…" aria-label="Buscar no mapa"><span class="contagem" id="busca-contagem"></span></div>
 </header><main>
 <section class="camadas">
 <h2>Camada 1 &middot; Decisões — a cadeia em três blocos</h2>
-<div class="card" id="dec-troco-pelo-entregue" style="border-left-color:#c2570b" data-busca="dec-troco-pelo-entregue o troco é calculado pelo valor entregue troco = valor entregue − total da venda, calculado no recebimento; o operador nunca digita o troco.  docs/decisoes.md#d1 vendas">
+<div class="card" id="dec-execucao-so-com-chave-ativa" style="border-left-color:#1d6fb8" data-busca="dec-execucao-so-com-chave-ativa uma execução só começa com uma chave de api ativa execução só começa com chave existente e não revogada; iniciar com chave revogada é recusado.  docs/decisoes.md#d1 chaves">
 <div class="cadeia">
 <div class="bloco">
 <p class="rotulo">Decisão</p>
-<h3>O troco é calculado pelo valor entregue <span class="badge vigente">vigente</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
-<p>Troco = valor entregue − total da venda, calculado no recebimento; o operador nunca digita o troco.</p>
+<h3>Uma execução só começa com uma chave de API ativa <span class="badge vigente">vigente</span> <span class="badge modulo" style="background:#1d6fb8">chaves</span></h3>
+<p>Execução só começa com chave existente e não revogada; iniciar com chave revogada é recusado.</p>
 <p class="rotulo">Registrada em</p>
 <ul><li><a href="#doc-decisoes">Documento de decisões</a> <span class="evid">docs/decisoes.md:5</span></li></ul>
 <p class="fonte">Fonte: docs/decisoes.md#d1</p>
@@ -57,20 +57,20 @@ ul{margin:2px 0 6px;padding-left:20px} a{color:#14532d}
 <div class="seta">&harr;</div>
 <div class="bloco">
 <p class="rotulo">Tela / botão — aparece em</p>
-<ul><li><a href="#acao-receber-pagamento">Receber pagamento</a> <span class="evid">telas.js:11</span></li></ul>
+<ul><li><a href="#acao-criar-chave">Criar chave</a> <span class="evid">telas.js:10</span></li><li><a href="#acao-iniciar-execucao">Iniciar execução</a> <span class="evid">telas.js:20</span></li></ul>
 </div>
 <div class="seta">&harr;</div>
 <div class="bloco">
 <p class="rotulo">Função — executada por</p>
-<ul><li><a href="#fn-inserir-pagamento">inserir_pagamento()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:20</span></li></ul>
+<ul><li><a href="#fn-criar-chave">criar_chave()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:7</span></li><li><a href="#fn-iniciar-execucao">iniciar_execucao()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:25</span></li></ul>
 </div>
 </div></div>
-<div class="card" id="dec-sangria-motivo-lista" style="border-left-color:#c2570b" data-busca="dec-sangria-motivo-lista sangria só com motivo da lista toda retirada exige motivo de uma lista fechada; motivo em texto livre não existe.  docs/decisoes.md#d2 vendas">
+<div class="card" id="dec-uso-debita-orcamento-da-chave" style="border-left-color:#1e7d46" data-busca="dec-uso-debita-orcamento-da-chave cada execução debita seus tokens do orçamento da própria chave os tokens da execução são debitados do orçamento mensal da própria chave ao finalizar.  docs/decisoes.md#d2 execucoes">
 <div class="cadeia">
 <div class="bloco">
 <p class="rotulo">Decisão</p>
-<h3>Sangria só com motivo da lista <span class="badge vigente">vigente</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
-<p>Toda retirada exige motivo de uma lista fechada; motivo em texto livre não existe.</p>
+<h3>Cada execução debita seus tokens do orçamento da própria chave <span class="badge vigente">vigente</span> <span class="badge modulo" style="background:#1e7d46">execucoes</span></h3>
+<p>Os tokens da execução são debitados do orçamento mensal da própria chave ao finalizar.</p>
 <p class="rotulo">Registrada em</p>
 <ul><li><a href="#doc-decisoes">Documento de decisões</a> <span class="evid">docs/decisoes.md:9</span></li></ul>
 <p class="fonte">Fonte: docs/decisoes.md#d2</p>
@@ -78,20 +78,20 @@ ul{margin:2px 0 6px;padding-left:20px} a{color:#14532d}
 <div class="seta">&harr;</div>
 <div class="bloco">
 <p class="rotulo">Tela / botão — aparece em</p>
-<ul><li><a href="#acao-sangria">Sangria</a> <span class="evid">telas.js:12</span></li></ul>
+<ul><li><a href="#acao-registrar-uso">Registrar uso</a> <span class="evid">telas.js:21</span></li><li><a href="#acao-finalizar-execucao">Finalizar execução</a> <span class="evid">telas.js:22</span></li></ul>
 </div>
 <div class="seta">&harr;</div>
 <div class="bloco">
 <p class="rotulo">Função — executada por</p>
-<ul><li><a href="#fn-registrar-sangria">registrar_sangria()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:29</span></li></ul>
+<ul><li><a href="#fn-registrar-uso">registrar_uso()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:34</span></li><li><a href="#fn-finalizar-execucao">finalizar_execucao()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:40</span></li></ul>
 </div>
 </div></div>
-<div class="card" id="dec-trava-apos-conferencia-cega" style="border-left-color:#1d6fb8" data-busca="dec-trava-apos-conferencia-cega o dia só trava depois da conferência cega contagem cega antes de revelar o esperado; só depois de conferir o dia trava, e dia travado não aceita lançamento.  docs/decisoes.md#d3 fechamento">
+<div class="card" id="dec-revogacao-dispara-webhook" style="border-left-color:#1d6fb8" data-busca="dec-revogacao-dispara-webhook revogar uma chave dispara o webhook key.revoked revogar vale na hora para execuções novas e dispara o webhook key.revoked para o endpoint do workspace.  docs/decisoes.md#d3 chaves">
 <div class="cadeia">
 <div class="bloco">
 <p class="rotulo">Decisão</p>
-<h3>O dia só trava depois da conferência cega <span class="badge vigente">vigente</span> <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
-<p>Contagem cega antes de revelar o esperado; só depois de conferir o dia trava, e dia travado não aceita lançamento.</p>
+<h3>Revogar uma chave dispara o webhook key.revoked <span class="badge vigente">vigente</span> <span class="badge modulo" style="background:#1d6fb8">chaves</span></h3>
+<p>Revogar vale na hora para execuções novas e dispara o webhook key.revoked para o endpoint do workspace.</p>
 <p class="rotulo">Registrada em</p>
 <ul><li><a href="#doc-decisoes">Documento de decisões</a> <span class="evid">docs/decisoes.md:13</span></li></ul>
 <p class="fonte">Fonte: docs/decisoes.md#d3</p>
@@ -99,20 +99,20 @@ ul{margin:2px 0 6px;padding-left:20px} a{color:#14532d}
 <div class="seta">&harr;</div>
 <div class="bloco">
 <p class="rotulo">Tela / botão — aparece em</p>
-<ul><li><a href="#acao-contar-cego">Contar cego</a> <span class="evid">telas.js:20</span></li><li><a href="#acao-revelar-conferir">Revelar e conferir</a> <span class="evid">telas.js:21</span></li><li><a href="#acao-travar-dia">Travar o dia</a> <span class="evid">telas.js:22</span></li></ul>
+<ul><li><a href="#acao-revogar-chave">Revogar chave</a> <span class="evid">telas.js:11</span></li></ul>
 </div>
 <div class="seta">&harr;</div>
 <div class="bloco">
 <p class="rotulo">Função — executada por</p>
-<ul><li><a href="#fn-registrar-contagem-cega">registrar_contagem_cega()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:39</span></li><li><a href="#fn-revelar-contagem">revelar_contagem()</a> <span class="badge efeito-leitura">só leitura</span> <span class="evid">funcoes.sql:52</span></li><li><a href="#fn-travar-dia">travar_dia()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:61</span></li></ul>
+<ul><li><a href="#fn-revogar-chave">revogar_chave()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">funcoes.sql:17</span></li></ul>
 </div>
 </div></div>
-<div class="card" id="dec-vale-pao-fidelidade" style="border-left-color:#c2570b" data-busca="dec-vale-pao-fidelidade vale-pão de fidelidade: o 11º pão é cortesia a cada 10 pães comprados, o 11º é cortesia para o cliente fiel.  docs/decisoes.md#d4 vendas">
+<div class="card" id="dec-alerta-80-orcamento" style="border-left-color:#c2570b" data-busca="dec-alerta-80-orcamento a equipe é alertada quando uma chave cruza 80% do orçamento mensal ao cruzar 80% do orçamento mensal de uma chave, o workspace recebe um alerta.  docs/decisoes.md#d4 cobranca">
 <div class="cadeia">
 <div class="bloco">
 <p class="rotulo">Decisão</p>
-<h3>Vale-pão de fidelidade: o 11º pão é cortesia <span class="badge decidida-nao-construida">decidida — não construída</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
-<p>A cada 10 pães comprados, o 11º é cortesia para o cliente fiel.</p>
+<h3>A equipe é alertada quando uma chave cruza 80% do orçamento mensal <span class="badge decidida-nao-construida">decidida — não construída</span> <span class="badge modulo" style="background:#c2570b">cobranca</span></h3>
+<p>Ao cruzar 80% do orçamento mensal de uma chave, o workspace recebe um alerta.</p>
 <p class="rotulo">Registrada em</p>
 <ul><li><a href="#doc-decisoes">Documento de decisões</a> <span class="evid">docs/decisoes.md:17</span></li></ul>
 <p class="fonte">Fonte: docs/decisoes.md#d4</p>
@@ -131,120 +131,120 @@ ul{margin:2px 0 6px;padding-left:20px} a{color:#14532d}
 </section>
 <section class="camadas">
 <h2>Camada 2 &middot; Superfícies e ações</h2>
-<div class="card" id="sup-vendas" style="border-left-color:#c2570b" data-busca="sup-vendas tela de vendas   telas.js (vendashtml) vendas">
-<h3>Tela de Vendas <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
+<div class="card" id="sup-chaves" style="border-left-color:#1d6fb8" data-busca="sup-chaves tela de chaves   telas.js (chaveshtml) chaves">
+<h3>Tela de Chaves <span class="badge modulo" style="background:#1d6fb8">chaves</span></h3>
 <p class="rotulo">Ações</p><ul>
-<li><a href="#acao-registrar-venda">Registrar venda</a> <span class="evid">telas.js:10</span> — chama <a href="#fn-registrar-venda">registrar_venda()</a></li>
-<li><a href="#acao-receber-pagamento">Receber pagamento</a> <span class="evid">telas.js:11</span> — chama <a href="#fn-inserir-pagamento">inserir_pagamento()</a></li>
-<li><a href="#acao-sangria">Sangria</a> <span class="evid">telas.js:12</span> — chama <a href="#fn-registrar-sangria">registrar_sangria()</a></li>
+<li><a href="#acao-criar-chave">Criar chave</a> <span class="evid">telas.js:10</span> — chama <a href="#fn-criar-chave">criar_chave()</a></li>
+<li><a href="#acao-revogar-chave">Revogar chave</a> <span class="evid">telas.js:11</span> — chama <a href="#fn-revogar-chave">revogar_chave()</a></li>
+<li><a href="#acao-reenviar-webhook">Reenviar webhook</a> <span class="evid">telas.js:12</span> — chama <a href="#fn-reenviar-webhook">reenviar_webhook()</a></li>
 </ul>
-<p class="fonte">Fonte: telas.js (vendasHTML)</p></div>
-<div class="card" id="sup-fechamento" style="border-left-color:#1d6fb8" data-busca="sup-fechamento tela de fechamento   telas.js (fechamentohtml) fechamento">
-<h3>Tela de Fechamento <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
+<p class="fonte">Fonte: telas.js (chavesHTML)</p></div>
+<div class="card" id="sup-execucoes" style="border-left-color:#1e7d46" data-busca="sup-execucoes tela de execuções   telas.js (execucoeshtml) execucoes">
+<h3>Tela de Execuções <span class="badge modulo" style="background:#1e7d46">execucoes</span></h3>
 <p class="rotulo">Ações</p><ul>
-<li><a href="#acao-contar-cego">Contar cego</a> <span class="evid">telas.js:20</span> — chama <a href="#fn-registrar-contagem-cega">registrar_contagem_cega()</a></li>
-<li><a href="#acao-revelar-conferir">Revelar e conferir</a> <span class="evid">telas.js:21</span> — chama <a href="#fn-revelar-contagem">revelar_contagem()</a></li>
-<li><a href="#acao-travar-dia">Travar o dia</a> <span class="evid">telas.js:22</span> — chama <a href="#fn-travar-dia">travar_dia()</a></li>
+<li><a href="#acao-iniciar-execucao">Iniciar execução</a> <span class="evid">telas.js:20</span> — chama <a href="#fn-iniciar-execucao">iniciar_execucao()</a></li>
+<li><a href="#acao-registrar-uso">Registrar uso</a> <span class="evid">telas.js:21</span> — chama <a href="#fn-registrar-uso">registrar_uso()</a></li>
+<li><a href="#acao-finalizar-execucao">Finalizar execução</a> <span class="evid">telas.js:22</span> — chama <a href="#fn-finalizar-execucao">finalizar_execucao()</a></li>
 </ul>
-<p class="fonte">Fonte: telas.js (fechamentoHTML)</p></div>
-<div class="card" id="acao-registrar-venda" style="border-left-color:#c2570b" data-busca="acao-registrar-venda registrar venda   telas.js (vendashtml) vendas">
-<h3>Registrar venda <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
-<p>Parte de <a href="#sup-vendas">Tela de Vendas</a> <span class="evid">telas.js:10</span></p>
+<p class="fonte">Fonte: telas.js (execucoesHTML)</p></div>
+<div class="card" id="acao-criar-chave" style="border-left-color:#1d6fb8" data-busca="acao-criar-chave criar chave   telas.js (chaveshtml) chaves">
+<h3>Criar chave <span class="badge modulo" style="background:#1d6fb8">chaves</span></h3>
+<p>Parte de <a href="#sup-chaves">Tela de Chaves</a> <span class="evid">telas.js:10</span></p>
 <p class="rotulo">Chama</p>
-<ul><li><a href="#fn-registrar-venda">registrar_venda()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:28</span></li></ul>
+<ul><li><a href="#fn-criar-chave">criar_chave()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:28</span></li></ul>
+<p class="rotulo">Decisões que aparecem aqui</p>
+<ul><li><a href="#dec-execucao-so-com-chave-ativa">Uma execução só começa com uma chave de API ativa</a> <span class="evid">telas.js:10</span></li></ul>
+<p class="fonte">Fonte: telas.js (chavesHTML)</p></div>
+<div class="card" id="acao-revogar-chave" style="border-left-color:#1d6fb8" data-busca="acao-revogar-chave revogar chave   telas.js (chaveshtml) chaves">
+<h3>Revogar chave <span class="badge modulo" style="background:#1d6fb8">chaves</span></h3>
+<p>Parte de <a href="#sup-chaves">Tela de Chaves</a> <span class="evid">telas.js:11</span></p>
+<p class="rotulo">Chama</p>
+<ul><li><a href="#fn-revogar-chave">revogar_chave()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:29</span></li></ul>
+<p class="rotulo">Decisões que aparecem aqui</p>
+<ul><li><a href="#dec-revogacao-dispara-webhook">Revogar uma chave dispara o webhook key.revoked</a> <span class="evid">telas.js:11</span></li></ul>
+<p class="fonte">Fonte: telas.js (chavesHTML)</p></div>
+<div class="card" id="acao-reenviar-webhook" style="border-left-color:#1d6fb8" data-busca="acao-reenviar-webhook reenviar webhook   telas.js (chaveshtml) chaves">
+<h3>Reenviar webhook <span class="badge modulo" style="background:#1d6fb8">chaves</span></h3>
+<p>Parte de <a href="#sup-chaves">Tela de Chaves</a> <span class="evid">telas.js:12</span></p>
+<p class="rotulo">Chama</p>
+<ul><li><a href="#fn-reenviar-webhook">reenviar_webhook()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:30</span></li></ul>
 <p class="rotulo">Decisões que aparecem aqui</p>
 <p class="vazio">— nenhuma —</p>
-<p class="fonte">Fonte: telas.js (vendasHTML)</p></div>
-<div class="card" id="acao-receber-pagamento" style="border-left-color:#c2570b" data-busca="acao-receber-pagamento receber pagamento   telas.js (vendashtml) vendas">
-<h3>Receber pagamento <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
-<p>Parte de <a href="#sup-vendas">Tela de Vendas</a> <span class="evid">telas.js:11</span></p>
+<p class="fonte">Fonte: telas.js (chavesHTML)</p></div>
+<div class="card" id="acao-iniciar-execucao" style="border-left-color:#1e7d46" data-busca="acao-iniciar-execucao iniciar execução   telas.js (execucoeshtml) execucoes">
+<h3>Iniciar execução <span class="badge modulo" style="background:#1e7d46">execucoes</span></h3>
+<p>Parte de <a href="#sup-execucoes">Tela de Execuções</a> <span class="evid">telas.js:20</span></p>
 <p class="rotulo">Chama</p>
-<ul><li><a href="#fn-inserir-pagamento">inserir_pagamento()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:29</span></li></ul>
+<ul><li><a href="#fn-iniciar-execucao">iniciar_execucao()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:31</span></li></ul>
 <p class="rotulo">Decisões que aparecem aqui</p>
-<ul><li><a href="#dec-troco-pelo-entregue">O troco é calculado pelo valor entregue</a> <span class="evid">telas.js:11</span></li></ul>
-<p class="fonte">Fonte: telas.js (vendasHTML)</p></div>
-<div class="card" id="acao-sangria" style="border-left-color:#c2570b" data-busca="acao-sangria sangria   telas.js (vendashtml) vendas">
-<h3>Sangria <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
-<p>Parte de <a href="#sup-vendas">Tela de Vendas</a> <span class="evid">telas.js:12</span></p>
+<ul><li><a href="#dec-execucao-so-com-chave-ativa">Uma execução só começa com uma chave de API ativa</a> <span class="evid">telas.js:20</span></li></ul>
+<p class="fonte">Fonte: telas.js (execucoesHTML)</p></div>
+<div class="card" id="acao-registrar-uso" style="border-left-color:#1e7d46" data-busca="acao-registrar-uso registrar uso   telas.js (execucoeshtml) execucoes">
+<h3>Registrar uso <span class="badge modulo" style="background:#1e7d46">execucoes</span></h3>
+<p>Parte de <a href="#sup-execucoes">Tela de Execuções</a> <span class="evid">telas.js:21</span></p>
 <p class="rotulo">Chama</p>
-<ul><li><a href="#fn-registrar-sangria">registrar_sangria()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:30</span></li></ul>
+<ul><li><a href="#fn-registrar-uso">registrar_uso()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:32</span></li></ul>
 <p class="rotulo">Decisões que aparecem aqui</p>
-<ul><li><a href="#dec-sangria-motivo-lista">Sangria só com motivo da lista</a> <span class="evid">telas.js:12</span></li></ul>
-<p class="fonte">Fonte: telas.js (vendasHTML)</p></div>
-<div class="card" id="acao-contar-cego" style="border-left-color:#1d6fb8" data-busca="acao-contar-cego contar cego   telas.js (fechamentohtml) fechamento">
-<h3>Contar cego <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
-<p>Parte de <a href="#sup-fechamento">Tela de Fechamento</a> <span class="evid">telas.js:20</span></p>
+<ul><li><a href="#dec-uso-debita-orcamento-da-chave">Cada execução debita seus tokens do orçamento da própria chave</a> <span class="evid">telas.js:21</span></li></ul>
+<p class="fonte">Fonte: telas.js (execucoesHTML)</p></div>
+<div class="card" id="acao-finalizar-execucao" style="border-left-color:#1e7d46" data-busca="acao-finalizar-execucao finalizar execução   telas.js (execucoeshtml) execucoes">
+<h3>Finalizar execução <span class="badge modulo" style="background:#1e7d46">execucoes</span></h3>
+<p>Parte de <a href="#sup-execucoes">Tela de Execuções</a> <span class="evid">telas.js:22</span></p>
 <p class="rotulo">Chama</p>
-<ul><li><a href="#fn-registrar-contagem-cega">registrar_contagem_cega()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:31</span></li></ul>
+<ul><li><a href="#fn-finalizar-execucao">finalizar_execucao()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:33</span></li></ul>
 <p class="rotulo">Decisões que aparecem aqui</p>
-<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">telas.js:20</span></li></ul>
-<p class="fonte">Fonte: telas.js (fechamentoHTML)</p></div>
-<div class="card" id="acao-revelar-conferir" style="border-left-color:#1d6fb8" data-busca="acao-revelar-conferir revelar e conferir   telas.js (fechamentohtml) fechamento">
-<h3>Revelar e conferir <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
-<p>Parte de <a href="#sup-fechamento">Tela de Fechamento</a> <span class="evid">telas.js:21</span></p>
-<p class="rotulo">Chama</p>
-<ul><li><a href="#fn-revelar-contagem">revelar_contagem()</a> <span class="badge efeito-leitura">só leitura</span> <span class="evid">telas.js:32</span></li></ul>
-<p class="rotulo">Decisões que aparecem aqui</p>
-<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">telas.js:21</span></li></ul>
-<p class="fonte">Fonte: telas.js (fechamentoHTML)</p></div>
-<div class="card" id="acao-travar-dia" style="border-left-color:#1d6fb8" data-busca="acao-travar-dia travar o dia   telas.js (fechamentohtml) fechamento">
-<h3>Travar o dia <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
-<p>Parte de <a href="#sup-fechamento">Tela de Fechamento</a> <span class="evid">telas.js:22</span></p>
-<p class="rotulo">Chama</p>
-<ul><li><a href="#fn-travar-dia">travar_dia()</a> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="evid">telas.js:33</span></li></ul>
-<p class="rotulo">Decisões que aparecem aqui</p>
-<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">telas.js:22</span></li></ul>
-<p class="fonte">Fonte: telas.js (fechamentoHTML)</p></div>
+<ul><li><a href="#dec-uso-debita-orcamento-da-chave">Cada execução debita seus tokens do orçamento da própria chave</a> <span class="evid">telas.js:22</span></li></ul>
+<p class="fonte">Fonte: telas.js (execucoesHTML)</p></div>
 </section>
 <section class="camadas">
 <h2>Camada 3 &middot; Dados e funções</h2>
-<div class="card" id="fn-registrar-venda" style="border-left-color:#c2570b" data-busca="fn-registrar-venda registrar_venda()  grava a venda e os itens. funcoes.sql vendas">
-<h3>registrar_venda() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
-<p>Grava a venda e os itens.</p>
+<div class="card" id="fn-criar-chave" style="border-left-color:#1d6fb8" data-busca="fn-criar-chave criar_chave()  cria uma chave de api para o workspace. funcoes.sql chaves">
+<h3>criar_chave() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#1d6fb8">chaves</span></h3>
+<p>Cria uma chave de API para o workspace.</p>
+<p class="rotulo">Executa as decisões</p>
+<ul><li><a href="#dec-execucao-so-com-chave-ativa">Uma execução só começa com uma chave de API ativa</a> <span class="evid">funcoes.sql:7</span></li></ul>
+<p class="rotulo">Chamada por</p>
+<ul><li><a href="#acao-criar-chave">Criar chave</a> <span class="evid">telas.js:28</span></li></ul>
+<p class="fonte">Fonte: funcoes.sql</p></div>
+<div class="card" id="fn-revogar-chave" style="border-left-color:#1d6fb8" data-busca="fn-revogar-chave revogar_chave()  revoga a chave e dispara o webhook key.revoked. funcoes.sql chaves">
+<h3>revogar_chave() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#1d6fb8">chaves</span></h3>
+<p>Revoga a chave e dispara o webhook key.revoked.</p>
+<p class="rotulo">Executa as decisões</p>
+<ul><li><a href="#dec-revogacao-dispara-webhook">Revogar uma chave dispara o webhook key.revoked</a> <span class="evid">funcoes.sql:17</span></li></ul>
+<p class="rotulo">Chamada por</p>
+<ul><li><a href="#acao-revogar-chave">Revogar chave</a> <span class="evid">telas.js:29</span></li></ul>
+<p class="fonte">Fonte: funcoes.sql</p></div>
+<div class="card" id="fn-reenviar-webhook" style="border-left-color:#1d6fb8" data-busca="fn-reenviar-webhook reenviar_webhook()  reenvia um webhook que falhou na entrega. funcoes.sql chaves">
+<h3>reenviar_webhook() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#1d6fb8">chaves</span></h3>
+<p>Reenvia um webhook que falhou na entrega.</p>
 <p class="rotulo">Executa as decisões</p>
 <p class="vazio">— nenhuma —</p>
 <p class="rotulo">Chamada por</p>
-<ul><li><a href="#acao-registrar-venda">Registrar venda</a> <span class="evid">telas.js:28</span></li></ul>
+<ul><li><a href="#acao-reenviar-webhook">Reenviar webhook</a> <span class="evid">telas.js:30</span></li></ul>
 <p class="fonte">Fonte: funcoes.sql</p></div>
-<div class="card" id="fn-inserir-pagamento" style="border-left-color:#c2570b" data-busca="fn-inserir-pagamento inserir_pagamento()  grava o pagamento e calcula o troco pelo valor entregue. funcoes.sql vendas">
-<h3>inserir_pagamento() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
-<p>Grava o pagamento e calcula o troco pelo valor entregue.</p>
+<div class="card" id="fn-iniciar-execucao" style="border-left-color:#1e7d46" data-busca="fn-iniciar-execucao iniciar_execucao()  inicia a execução; recusa se a chave estiver revogada. funcoes.sql execucoes">
+<h3>iniciar_execucao() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#1e7d46">execucoes</span></h3>
+<p>Inicia a execução; recusa se a chave estiver revogada.</p>
 <p class="rotulo">Executa as decisões</p>
-<ul><li><a href="#dec-troco-pelo-entregue">O troco é calculado pelo valor entregue</a> <span class="evid">funcoes.sql:20</span></li></ul>
+<ul><li><a href="#dec-execucao-so-com-chave-ativa">Uma execução só começa com uma chave de API ativa</a> <span class="evid">funcoes.sql:25</span></li></ul>
 <p class="rotulo">Chamada por</p>
-<ul><li><a href="#acao-receber-pagamento">Receber pagamento</a> <span class="evid">telas.js:29</span></li></ul>
+<ul><li><a href="#acao-iniciar-execucao">Iniciar execução</a> <span class="evid">telas.js:31</span></li></ul>
 <p class="fonte">Fonte: funcoes.sql</p></div>
-<div class="card" id="fn-registrar-sangria" style="border-left-color:#c2570b" data-busca="fn-registrar-sangria registrar_sangria()  grava a retirada exigindo motivo da lista. funcoes.sql vendas">
-<h3>registrar_sangria() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#c2570b">vendas</span></h3>
-<p>Grava a retirada exigindo motivo da lista.</p>
+<div class="card" id="fn-registrar-uso" style="border-left-color:#1e7d46" data-busca="fn-registrar-uso registrar_uso()  registra os tokens da execução e debita do orçamento da chave. funcoes.sql execucoes">
+<h3>registrar_uso() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#1e7d46">execucoes</span></h3>
+<p>Registra os tokens da execução e debita do orçamento da chave.</p>
 <p class="rotulo">Executa as decisões</p>
-<ul><li><a href="#dec-sangria-motivo-lista">Sangria só com motivo da lista</a> <span class="evid">funcoes.sql:29</span></li></ul>
+<ul><li><a href="#dec-uso-debita-orcamento-da-chave">Cada execução debita seus tokens do orçamento da própria chave</a> <span class="evid">funcoes.sql:34</span></li></ul>
 <p class="rotulo">Chamada por</p>
-<ul><li><a href="#acao-sangria">Sangria</a> <span class="evid">telas.js:30</span></li></ul>
+<ul><li><a href="#acao-registrar-uso">Registrar uso</a> <span class="evid">telas.js:32</span></li></ul>
 <p class="fonte">Fonte: funcoes.sql</p></div>
-<div class="card" id="fn-registrar-contagem-cega" style="border-left-color:#1d6fb8" data-busca="fn-registrar-contagem-cega registrar_contagem_cega()  grava a contagem sem revelar o esperado. funcoes.sql fechamento">
-<h3>registrar_contagem_cega() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
-<p>Grava a contagem sem revelar o esperado.</p>
+<div class="card" id="fn-finalizar-execucao" style="border-left-color:#1e7d46" data-busca="fn-finalizar-execucao finalizar_execucao()  finaliza a execução e fecha o custo em créditos. funcoes.sql execucoes">
+<h3>finalizar_execucao() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#1e7d46">execucoes</span></h3>
+<p>Finaliza a execução e fecha o custo em créditos.</p>
 <p class="rotulo">Executa as decisões</p>
-<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">funcoes.sql:39</span></li></ul>
+<ul><li><a href="#dec-uso-debita-orcamento-da-chave">Cada execução debita seus tokens do orçamento da própria chave</a> <span class="evid">funcoes.sql:40</span></li></ul>
 <p class="rotulo">Chamada por</p>
-<ul><li><a href="#acao-contar-cego">Contar cego</a> <span class="evid">telas.js:31</span></li></ul>
-<p class="fonte">Fonte: funcoes.sql</p></div>
-<div class="card" id="fn-revelar-contagem" style="border-left-color:#1d6fb8" data-busca="fn-revelar-contagem revelar_contagem()  revela o esperado e a diferença da contagem. funcoes.sql fechamento">
-<h3>revelar_contagem() <span class="badge">leitura</span> <span class="badge efeito-leitura">só leitura</span> <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
-<p>Revela o esperado e a diferença da contagem.</p>
-<p class="rotulo">Executa as decisões</p>
-<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">funcoes.sql:52</span></li></ul>
-<p class="rotulo">Chamada por</p>
-<ul><li><a href="#acao-revelar-conferir">Revelar e conferir</a> <span class="evid">telas.js:32</span></li></ul>
-<p class="fonte">Fonte: funcoes.sql</p></div>
-<div class="card" id="fn-travar-dia" style="border-left-color:#1d6fb8" data-busca="fn-travar-dia travar_dia()  trava o dia após a conferência; dia travado não aceita lançamento. funcoes.sql fechamento">
-<h3>travar_dia() <span class="badge">ato (escreve)</span> <span class="badge efeito-escrita">ESCRITA — crítico</span> <span class="badge modulo" style="background:#1d6fb8">fechamento</span></h3>
-<p>Trava o dia após a conferência; dia travado não aceita lançamento.</p>
-<p class="rotulo">Executa as decisões</p>
-<ul><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">funcoes.sql:61</span></li></ul>
-<p class="rotulo">Chamada por</p>
-<ul><li><a href="#acao-travar-dia">Travar o dia</a> <span class="evid">telas.js:33</span></li></ul>
+<ul><li><a href="#acao-finalizar-execucao">Finalizar execução</a> <span class="evid">telas.js:33</span></li></ul>
 <p class="fonte">Fonte: funcoes.sql</p></div>
 </section>
 <section class="camadas">
@@ -252,7 +252,7 @@ ul{margin:2px 0 6px;padding-left:20px} a{color:#14532d}
 <div class="card" id="doc-decisoes" data-busca="doc-decisoes documento de decisões   docs/decisoes.md ">
 <h3>Documento de decisões</h3>
 <p class="rotulo">Decisões registradas aqui</p>
-<ul><li><a href="#dec-troco-pelo-entregue">O troco é calculado pelo valor entregue</a> <span class="evid">docs/decisoes.md:5</span></li><li><a href="#dec-sangria-motivo-lista">Sangria só com motivo da lista</a> <span class="evid">docs/decisoes.md:9</span></li><li><a href="#dec-trava-apos-conferencia-cega">O dia só trava depois da conferência cega</a> <span class="evid">docs/decisoes.md:13</span></li><li><a href="#dec-vale-pao-fidelidade">Vale-pão de fidelidade: o 11º pão é cortesia</a> <span class="evid">docs/decisoes.md:17</span></li></ul>
+<ul><li><a href="#dec-execucao-so-com-chave-ativa">Uma execução só começa com uma chave de API ativa</a> <span class="evid">docs/decisoes.md:5</span></li><li><a href="#dec-uso-debita-orcamento-da-chave">Cada execução debita seus tokens do orçamento da própria chave</a> <span class="evid">docs/decisoes.md:9</span></li><li><a href="#dec-revogacao-dispara-webhook">Revogar uma chave dispara o webhook key.revoked</a> <span class="evid">docs/decisoes.md:13</span></li><li><a href="#dec-alerta-80-orcamento">A equipe é alertada quando uma chave cruza 80% do orçamento mensal</a> <span class="evid">docs/decisoes.md:17</span></li></ul>
 <p class="fonte">Fonte: docs/decisoes.md</p></div>
 </section>
 </main>
