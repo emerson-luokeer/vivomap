@@ -54,7 +54,7 @@ This page is a showcase: the excerpt above is public so you can judge the method
 - the **closing-ritual kit**, with a filled diff report;
 - the **prompt library**, the **glossary** and the **quick-start**.
 
-[VivoMap on Agensi](https://agensi.io/skills/vivomap) — US$ 9.99, one-time.
+[VivoMap on Agensi](https://agensi.io/skills/vivomap) — US$ 15.99, one-time.
 
 ## The family
 
