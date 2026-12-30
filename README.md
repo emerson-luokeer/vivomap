@@ -39,13 +39,13 @@ So you can judge the writing before anything else, here is the opening section o
 >
 > The rest of this skill is the full form of these two parts: the censuses that raise the index, the data format, the generated page, and the ritual that keeps it all alive.
 
-*That is where the public excerpt ends. The complete skill — the censuses, the data format, the generated page and the closing ritual in full — is part of the Premium Pack on Agensi.*
+*That is where the public excerpt ends. The complete skill — the censuses, the data format, the generated page and the closing ritual in full — is on Agensi.*
 
 ## An honest note
 
 This page is a showcase: the excerpt above is public so you can judge the method's writing before you buy. What the pack sells is everything the excerpt leaves out — the **complete skill** and the **worked material** that makes the method fast to adopt: the playbook, the prompts, a complete worked example with its full source files, the templates, and the closing kit. None of that is on this page.
 
-## Go faster: the Premium Pack on Agensi
+## Go faster: VivoMap on Agensi
 
 - the **complete VivoMap skill** (the full method, in `SKILL.md` form, ready for your agent);
 - the **playbook** (zero to a published map, the exact prompts, a pass/fail checkpoint per step);
@@ -56,6 +56,16 @@ This page is a showcase: the excerpt above is public so you can judge the method
 
 [VivoMap on Agensi](https://agensi.io/skills/vivomap) — US$ 9.99, one-time.
 
+## The family
+
+VivoMap is the eldest of four skills built together, on the same method spine. The other three are the construction steps this map links:
+
+- **CodeLine** — Programming: the machinery — how code is born, is controlled, runs, and is assembled into an application.
+- **DataKeep** — Back-end: where data lives with guarantees, and through which everything goes live.
+- **GlassData** — Front-end: the interface — whole websites that present data, with tables, charts, and panels as the core.
+
+Each one is complete on its own. Together, they hand work to each other through declared contracts — and this map keeps the whole set visible. Each sister gets its own showcase here as it is published; the complete packs live on Agensi, starting with VivoMap's (above).
+
 ## License
 
-MIT — see [`LICENSE`](LICENSE). Use, copy, adapt; just keep the license notice.
+Showcase excerpt — © 2026 Emerson Luokeer, all rights reserved. The complete edition is sold on Agensi — see [`LICENSE`](LICENSE).
