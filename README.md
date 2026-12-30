@@ -1,77 +1,84 @@
-# Vivomap
+# VivoMap
 
-**O mapa vivo do seu projeto: decisões × superfícies × funções, ligadas.**
-
-Criado por **Emerson Luokeer**.
-
-## Em linguagem simples
-
-Na prática, o Vivomap serve para a IA parar de trabalhar no escuro e parar de quebrar coisas sem avisar. Ele se divide em duas partes bem simples:
-
-### 1. O Índice do projeto
-
-Em vez de a IA ter que ler um documento gigante toda vez (o que gasta crédito e faz ela se perder), ela anota o resumo do seu sistema em listas curtas, com **uma linha por item**:
-
-- **Decisões:** o que você decidiu (ex.: "uma execução só começa com uma chave de API ativa").
-- **Superfícies:** onde isso aparece na tela (ex.: "Botão Iniciar execução na Tela de Execuções").
-- **Funções:** o que o código executa por trás (ex.: a função que recusa o início quando a chave está revogada).
-- **Ligações:** qual linha se conecta com qual — e em qual arquivo exatamente aquilo está escrito.
-
-E a régua que sustenta tudo: **o índice é tirado da fonte, nunca da memória da IA**. Cada linha aponta para um arquivo que foi aberto e conferido — índice de memória é chute com formato bonito.
-
-### 2. A Trava de Segurança
-
-O resto são regras que obrigam a IA a fazer duas checagens rápidas:
-
-- **Antes de mexer no código:** ela responde em 3 linhas qual regra autoriza a mudança, qual tela muda e qual função vai ser alterada. Se alguma resposta for "não sei", ela busca no mapa e nas decisões — e para antes de codar se continuar sem resposta.
-- **No final do lote:** ela confere se não deixou nada solto — uma regra decidida que não virou botão, um botão na tela que não faz nada, uma função que nenhuma decisão justifica — e devolve um resumo curto dizendo **APROVADO** ou **TRAVADO**, com o motivo.
-
-É isso. O restante do método — os censos que levantam o índice, o formato dos dados, a página gerada e o ritual de fechamento — é a forma completa dessas duas partes — e está na [`SKILL.md`](SKILL.md) deste repositório, resumido nas seções abaixo.
-
-O coração não é nenhuma camada: são as **ligações**. Cada decisão aponta para as funções que a executam e para o ponto da tela onde ela aparece; cada função aponta de volta para a decisão que a justifica. Com isso, duas perguntas que hoje custam horas passam a custar uma passada:
-
-- *"Vou mudar esta regra — o que ela toca?"*
-- *"Esta função existe por quê — e o que quebra se eu mexer nela?"*
-
-## Por que "vivo"?
-
-Porque mapa parado é mapa morto — e mapa morto é pior que nenhum, porque ele mente com confiança. O Vivomap tem um **ritual de manutenção**: a cada fechamento de área, lote ou etapa, os censos são refeitos **só no escopo do lote que está fechando** (Delta-Only: relêem-se as fontes dos arquivos daquele lote, nunca o projeto inteiro), o diff é aplicado aos dados do mapa e a página é republicada. As perguntas de impacto e a varredura de órfãos, essas sim, rodam sobre o **mapa inteiro** — consultar o mapa é barato. Fechamento sem o passo do mapa é fechamento incompleto.
-
-## Como instalar
-
-O Vivomap é uma skill no formato `SKILL.md`. Copie o arquivo [`SKILL.md`](SKILL.md) deste repositório para a pasta de skills do seu agente de IA (por exemplo, `~/.config/<seu-agente>/skills/vivomap/SKILL.md`, ou o caminho equivalente da sua ferramenta) e peça ao agente:
-
-> "Constrói o mapa vivo deste projeto com o Vivomap."
-
-## Como usar
-
-1. **Os três censos.** O agente levanta, sempre da fonte (nunca de memória): as decisões dos documentos do projeto; as vistas e ações das telas; as funções da definição viva (banco, rotas, código).
-2. **Os dados.** Tudo vira um único `mapa.json` com nós tipados (decisão, superfície, ação, função) e ligações tipadas (`executa`, `aparece-em`, `chama`, `registrada-em`, `parte-de`) — cada ligação com a **fonte** onde foi verificada e a **`evidencia`** apontável (arquivo:linha, rota ou commit) onde o fato se vê; ligação sem prova apontável entra marcada **PENDENTE_PROVA**, visível, nunca como fato silencioso. IDs estáveis permitem atualização incremental por diff.
-3. **A página.** Do JSON sai uma **única página HTML autossuficiente** — zero CDN, zero dependência externa — que abre igual no computador e no celular, hoje e daqui a cinco anos: **busca textual instantânea**, as três camadas listadas e, por decisão, a cadeia completa em **três blocos lado a lado** (decisão ↔ tela/botão ↔ função), com **cor por módulo** e os selos de efeito (escrita/leitura) e de evidência em cada ligação.
-4. **O ritual.** A cada fechamento: refazer os censos no escopo do lote (Delta-Only), aplicar o diff, calcular os órfãos nas três classes (decisão órfã, função fantasma, botão morto) e fechar a conta de cada um, regenerar a página e registrar tudo no relatório do fechamento — que abre com o bloco do dono e termina com a linha de veredito, **APROVADO** ou **TRAVADO**. Órfão sem justificativa trava o fechamento: é o cadeado.
-
-## Réguas de honestidade
-
-- Só entra no mapa o que foi **verificado na fonte**. Ligação "provável" não entra.
-- **Prova apontável ou pendência visível**: ligação sem `evidencia` (arquivo:linha) entra como PENDENTE_PROVA, à vista de todos — nunca como fato silencioso, nunca com evidência inventada para "completar o campo".
-- Decisão decidida e ainda não construída entra **marcada** — nunca disfarçada de vigente.
-- **Órfão se declara, não se maquia**: órfão justificado entra com o porquê escrito; órfão sem justificativa é desvio declarado — nunca se inventa uma ligação para a lista ficar vazia.
-- Nome de função, tela e documento é **o da fonte**. O mapa não renomeia o projeto.
-- Se o mapa e a fonte divergirem, a fonte está certa e o mapa está errado: corrige-se o mapa e registra-se a divergência.
-
-## Exemplo
-
-A pasta [`exemplo/`](exemplo/) traz um projeto fictício mínimo (o AgentLedger — um console inventado de controle de uso para equipes que rodam agentes de IA: chaves de API, orçamentos, webhooks) com as fontes fictícias (`telas.js`, `funcoes.sql`), os documentos de decisão, os três censos e o mapa gerado — dados (`mapa.json`), página (`mapa.html`) e o relatório de fechamento (`fechamento.md`) — para você ver o formato e o ritual sem tocar em projeto real.
-
-## Licença
-
-MIT — ver [`LICENSE`](LICENSE). Use, copie, adapte; só mantenha o aviso de licença.
-
----
-
-## In English (short)
-
-**Vivomap** is an agent skill that builds and *keeps alive* a three-layer map of a project — **decisions/documents × surfaces (screens & actions) × data/functions** — where every decision links to the functions that enforce it and to the screen where it shows up, and every function links back to the decision that justifies it. The map lives in a single JSON file (typed nodes and edges, each edge carrying pointable evidence — file:line — or a visible PENDENTE_PROVA mark) and renders to one self-contained HTML page (no CDN, no external dependencies) with instant search, three-block chains and one colour per module. A closing ritual — re-read only the closing lot's files (Delta-Only), apply the diff, audit the orphans, republish — keeps it alive; an unjustified orphan locks the closing (APROVADO / TRAVADO). Only source-verified links enter the map; decided-but-not-built decisions are marked, never disguised. MIT licensed.
+**The living map of your project: decisions × screens × functions, linked.**
 
 Created by **Emerson Luokeer**.
 
+*Leia em português: [README.pt-BR.md](README.pt-BR.md)*
+
+## In plain words
+
+VivoMap exists so an AI agent stops working in the dark — and stops breaking things without warning. It comes in two simple parts:
+
+### 1. The Index
+
+Instead of re-reading one giant document every time (which burns context and loses the thread), the agent keeps the project's summary in short lists, **one line per item**:
+
+- **Decisions:** what was decided (e.g., "a run only starts under an active API key").
+- **Screens:** where it shows up for the user (e.g., "the Start run button, on the Runs screen").
+- **Functions:** what the code executes underneath (e.g., the function that refuses the start when the key is revoked).
+- **Links:** which line connects to which — and in which file exactly that is written.
+
+And the rule that holds it all up: **the index is taken from the source, never from the agent's memory**. Every line points to a file that was opened and checked — an index from memory is a guess in a nice format.
+
+### 2. The Safety Lock
+
+The rest is rules that force the agent to make two quick checks:
+
+- **Before touching code:** it answers in 3 lines which rule authorizes the change, which screen changes, and which function will be altered. If any answer is "I don't know", it searches the map and the decisions — and stops before coding if the answer still isn't there.
+- **At the end of the lot:** it checks that nothing was left loose — a decided rule that never became a button, a button on screen that does nothing, a function no decision justifies — and returns a short report ending in **APROVADO** (approved) or **TRAVADO** (blocked), with the reason.
+
+That is it. The rest of the method — the censuses that raise the index, the data format, the generated page and the closing ritual — is the full form of these two parts, and it lives in this repo's [`SKILL.md`](SKILL.md).
+
+The heart is not any layer: it is the **links**. Every decision points to the functions that enforce it and to the spot on screen where it shows up; every function points back to the decision that justifies it. With that, two questions that cost hours today cost one walk:
+
+- *"I'm changing this rule — what does it touch?"*
+- *"This function exists — why? And what breaks if I touch it?"*
+
+## Why "living"?
+
+Because a still map is a dead map — and a dead map is worse than none, because it lies with confidence. VivoMap has a **maintenance ritual**: at every closing — area, lot or stage — the censuses are redone **only in the scope of the lot that is closing** (Delta-Only: re-read the sources of that lot's files, never the whole project), the diff is applied to the map data, and the page is republished. The impact questions and the orphan sweep, those run over the **whole map** — consulting the map is cheap. A closing without the map step is an incomplete closing.
+
+## Install
+
+VivoMap is a skill in `SKILL.md` format. Copy this repo's [`SKILL.md`](SKILL.md) into your AI agent's skills folder (for example, `~/.config/<your-agent>/skills/vivomap/SKILL.md`, or your tool's equivalent path) and ask the agent:
+
+> "Build the living map of this project with VivoMap."
+
+## How to use
+
+1. **The three censuses.** The agent raises, always from the source (never from memory): the decisions from the project's documents; the views and actions from the screens; the functions from the live definition (database, routes, code).
+2. **The data.** Everything becomes a single `mapa.json` with typed nodes (decision, screen, action, function) and typed links (`executa`, `aparece-em`, `chama`, `registrada-em`, `parte-de`) — each link with the **source** where it was verified and the pointable **`evidencia`** (file:line, route or commit) where the fact can be seen; a link with no pointable proof enters marked **PENDENTE_PROVA**, visible, never as a silent fact. Stable IDs allow incremental update by diff.
+3. **The page.** From the JSON comes a **single self-contained HTML page** — zero CDN, zero external dependencies — that opens the same on a computer and on a phone, today and in five years: **instant text search**, the three layers listed and, per decision, the complete chain in **three side-by-side blocks** (decision ↔ screen/button ↔ function), with a **color per module** and the effect (write/read) and evidence badges on each link.
+4. **The ritual.** At every closing: redo the censuses in the lot's scope (Delta-Only), apply the diff, compute the orphans in the three classes (orphan decision, ghost function, dead button) and settle each one's account, regenerate the page, and record everything in the closing report — which ends with the verdict line, **APROVADO** or **TRAVADO**. An unjustified orphan locks the closing: that is the padlock.
+
+## Honesty rules
+
+- Only what was **verified in the source** enters the map. A "probable" link does not enter.
+- **Pointable proof or visible pending mark**: a link without `evidencia` (file:line) enters as PENDENTE_PROVA, in everyone's sight — never as a silent fact, never with invented evidence to "fill the field".
+- A decided-but-not-built decision enters **marked** — never disguised as live.
+- **An orphan is declared, not dressed up**: a justified orphan enters with its reason written; an unjustified orphan is a declared deviation — a link is never invented just to empty the list.
+- Function, screen and document names are **the source's**. The map does not rename the project.
+- If the map and the source disagree, the source is right and the map is wrong: fix the map and record the divergence.
+
+## Example
+
+The [`exemplo/`](exemplo/) folder carries a minimal fictional project (AgentLedger — an invented usage-control console for teams that run AI agents: API keys, budgets, webhooks) with the fictional sources (`telas.js`, `funcoes.sql`), the decision documents, the three censuses and the generated map — data (`mapa.json`, 19 nodes and 26 links), page (`mapa.html`) and the closing report (`fechamento.md`) — so you can see the format and the ritual without touching a real project.
+
+## Go faster: the Premium Pack on Agensi
+
+The skill in this repo is the whole method — free, MIT, forever. What it does not include is the worked material that makes the method fast to adopt:
+
+- the **playbook** (zero to a published map, the exact prompts, a pass/fail checkpoint per step);
+- a **complete worked example** with its full source files — the full map (26 nodes, 32 links), the generated page, and a second closing carried out in full;
+- the **census templates** in three forms (filled, blank, field-by-field guide);
+- the **closing-ritual kit**, with a filled diff report;
+- the **prompt library**, the **glossary** and the **quick-start**.
+
+None of that material is in this free repo.
+
+[VivoMap on Agensi](https://agensi.io/skills/vivomap) — the method stays free; the pack is the shortcut.
+
+## License
+
+MIT — see [`LICENSE`](LICENSE). Use, copy, adapt; just keep the license notice.
