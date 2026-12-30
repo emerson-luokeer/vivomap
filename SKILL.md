@@ -4,13 +4,13 @@ description: "Método para construir e MANTER o mapa vivo de um projeto em três
 license: MIT
 ---
 
-# Vivomap — o mapa vivo do projeto
+# VivoMap — o mapa vivo do projeto
 
 _Um mapa vivo é um retrato ligado do projeto: o que foi **decidido**, onde isso **aparece** para quem usa, e o que **executa** a decisão por baixo. Ele só é "vivo" enquanto for atualizado a cada fechamento — mapa sem atualização é mapa morto, e mapa morto é pior que nenhum: ele mente com confiança._
 
 _A ideia em uma frase: quando uma decisão muda, o mapa responde numa passada só **o que ela toca** — quais funções, quais telas, quais documentos — e quando uma função muda, o mapa responde **qual decisão ela pode ter quebrado**._
 
-## O Vivomap em linguagem simples
+## O VivoMap em linguagem simples
 
 Na prática, ele serve para a IA parar de trabalhar no escuro e parar de quebrar coisas sem avisar. Ele se divide em duas partes bem simples:
 
@@ -58,7 +58,7 @@ Resposta "não sei" **não** é chute liberado: primeiro busca-se no mapa e nos 
 | **2 · Superfícies** | Onde o usuário encontra a decisão: telas, vistas, painéis e as ações dentro delas | vista, aba, formulário, botão/ação, relatório |
 | **3 · Dados/Funções** | O que executa a decisão: funções de banco, serviços, endpoints, rotinas | função pública (ato/leitura), função interna (núcleo), endpoint, job |
 
-O coração do Vivomap não é nenhuma camada: são as **ligações** entre elas.
+O coração do VivoMap não é nenhuma camada: são as **ligações** entre elas.
 
 ### Tipos de ligação
 
