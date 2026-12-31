@@ -4,6 +4,8 @@
 
 Created by **Emerson Luokeer**.
 
+**Get the complete edition on Agensi:** [https://agensi.io/skills/vivomap](https://agensi.io/skills/vivomap)
+
 ## In plain words
 
 VivoMap exists so an AI agent stops working in the dark — and stops breaking things without warning. The agent keeps a **living map** of the project: short lists of what was **decided**, where each decision **shows up** on screen, and which **functions** enforce it underneath — every line linked to the others, and every link pointing at the file where it was verified.
