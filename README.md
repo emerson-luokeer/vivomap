@@ -62,12 +62,12 @@ This page is a showcase: the excerpt above is public so you can judge the method
 
 VivoMap is the eldest of four skills built together, on the same method spine. The other three are the construction steps this map links:
 
-- **CodeLine** — Programming: the machinery — how code is born, is controlled, runs, and is assembled into an application.
-- **DataKeep** — Back-end: where data lives with guarantees, and through which everything goes live.
-- **GlassData** — Front-end: the interface — whole websites that present data, with tables, charts, and panels as the core.
-- **VivoPlant** — The complete package: the four together, mounted and checked against each other. (repository: [emerson-luokeer/vivoplant](https://github.com/emerson-luokeer/vivoplant) on GitHub · on Agensi as *VivoPlant*)
+- **CodeLine** — Programming: the machinery — how code is born, is controlled, runs, and is assembled into an application. (repository: [emerson-luokeer/codeline](https://github.com/emerson-luokeer/codeline) on GitHub · [CodeLine on Agensi](https://agensi.io/skills/codeline))
+- **DataKeep** — Back-end: where data lives with guarantees, and through which everything goes live. (repository: [emerson-luokeer/datakeep](https://github.com/emerson-luokeer/datakeep) on GitHub · [DataKeep on Agensi](https://agensi.io/skills/datakeep))
+- **GlassData** — Front-end: the interface — whole websites that present data, with tables, charts, and panels as the core. (repository: [emerson-luokeer/glassdata](https://github.com/emerson-luokeer/glassdata) on GitHub · [GlassData on Agensi](https://agensi.io/skills/glassdata))
+- **VivoPlant** — The complete package: the four together, mounted and checked against each other. (repository: [emerson-luokeer/vivoplant](https://github.com/emerson-luokeer/vivoplant) on GitHub · [VivoPlant on Agensi](https://agensi.io/skills/vivoplant))
 
-Each one is complete on its own. Together, they hand work to each other through declared contracts — and this map keeps the whole set visible. Each sister gets its own showcase here as it is published; the complete packs live on Agensi, starting with VivoMap's (above).
+Each one is complete on its own. Together, they hand work to each other through declared contracts — and this map keeps the whole set visible. Each sister has her own showcase, linked above; the complete packs live on Agensi.
 
 ## License
 
